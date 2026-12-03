@@ -74,6 +74,12 @@ export default defineNuxtConfig({
           type: 'image/svg+xml',
           href: '/favicon.svg',
         },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '512x512',
+          href: '/favicon.png',
+        },
         // Preload critical fonts
         {
           rel: 'preload',
