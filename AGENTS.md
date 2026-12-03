@@ -14,7 +14,6 @@ This is a **fork of a personal project prepared for non-developers**. Assume the
 
 - **All content and site settings live in `i18n/en-SG.json` and `i18n/zh-SG.json`.** There is no CMS or database.
 - `README.md` is the plain-language guide for non-developers; this file is the technical source of truth if they disagree.
-- `source/` holds design references only; it is not built.
 
 ## Commands
 
