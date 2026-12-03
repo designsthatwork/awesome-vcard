@@ -7,6 +7,7 @@ nuxt.d.ts
 
 # compiled output
 /dist
+/deployment
 /storybook-static
 /node_modules
 

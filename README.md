@@ -292,6 +292,30 @@ The site is set up for [Netlify](https://www.netlify.com/). Netlify is already c
 
 Netlify reads `.nvmrc`, so it builds with the same Node version you use locally. Connect the repository to a Netlify site once, and every push will rebuild and publish automatically.
 
+### Publish without Git — make an upload zip
+
+If you do not use Git, build the site and package it into one zip file:
+
+```bash
+pnpm package
+```
+
+This command:
+
+1. builds the site (the same as `pnpm generate`),
+2. copies the finished site into the `deployment/` folder,
+3. creates a zip named with the date and time, for example:
+
+```
+deployment/20261203153045-awesome-vcard.zip
+```
+
+Upload that zip to [Netlify Drop](https://app.netlify.com/drop), or unzip it and upload the folder to any static host or control panel. The site files sit at the **root** of the zip, so `index.html` is at the top level — do not upload the `deployment` folder itself.
+
+- Each run keeps older zips, which is handy for rolling back; the unzipped copy in `deployment/` is always the newest build.
+- The timestamp uses your computer's local time, so the newest file sorts last.
+- The `deployment/` folder is ignored by Git and safe to delete at any time.
+
 ### Before you publish
 
 - [ ] Replace `Our Business` with your real business name.
@@ -316,6 +340,7 @@ The QR codes contain the domain from the settings. If you change the domain late
 | Changes do not appear | Rebuild and refresh; if you are using Netlify, check that the deploy finished |
 | The site will not build | Look for a missing comma, quote, or bracket in the JSON you edited |
 | `pnpm dev` will not start | Run `pnpm install`, then `pnpm cert:generate`. If `node` or `pnpm` is not found, follow **Install Node.js and pnpm** above |
+| `pnpm package` does not create a zip | Run `pnpm install` first. On Windows, PowerShell 5 or newer must be available |
 | Buttons go to the wrong place | Check `url` in the `ctas` block in both language files |
 | Old links point to the previous domain | Update the domain placeholders, rebuild, and reprint affected QR codes |
 
