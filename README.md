@@ -157,9 +157,110 @@ These files are created automatically when you rebuild — do not create or edit
 
 ---
 
+## Install Node.js and pnpm
+
+The site is built with two free tools: **Node.js** (runs the build) and **pnpm** (installs the project's packages). You only need to install them once.
+
+This project expects **Node.js 22.21.0** (the version in `.nvmrc`). Newer Node versions usually work, but 22.21.0 is the tested version.
+
+### Step 1 — Install Node.js
+
+**Option A: Official installer (easiest)**
+
+1. Go to [nodejs.org/en/download](https://nodejs.org/en/download).
+2. Download the installer for your computer:
+   - **macOS:** the `.pkg` file
+   - **Windows:** the `.msi` file
+3. Run the installer and accept the defaults.
+   - On Windows, keep the **"Add to PATH"** option ticked.
+4. Close and reopen your terminal afterwards.
+
+If the download page offers a newer LTS version, that is fine for most tasks. To match this project exactly, use Option B or C to install 22.21.0.
+
+**Option B: Homebrew (macOS)**
+
+```bash
+brew install node@22
+brew link --overwrite --force node@22
+```
+
+Homebrew installs Node 22 in a separate folder. Add it to your PATH (see Step 2) if `node -v` cannot be found.
+
+**Option C: nvm (macOS/Linux, for exact versions)**
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+# close and reopen the terminal, then:
+nvm install 22.21.0
+nvm use 22.21.0
+```
+
+On Windows, use [nvm-windows](https://github.com/coreybutler/nvm-windows) instead.
+
+### Step 2 — Check that Node.js is on your PATH
+
+Open a **new** terminal window and run:
+
+```bash
+node -v
+npm -v
+```
+
+You should see something like `v22.21.0` and a version number for npm. If you see "command not found" or "not recognized", Node is installed but not on your PATH.
+
+**macOS / Linux**
+
+Check where Node lives:
+
+```bash
+which node
+```
+
+If nothing is printed, add the usual locations to your shell profile:
+
+```bash
+echo 'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Then run `node -v` again. If you installed with nvm, make sure your `~/.zshrc` contains the nvm setup lines that the installer printed.
+
+**Windows**
+
+1. Open the Start menu and search for **"Edit the system environment variables"**.
+2. Click **Environment Variables…**.
+3. Under **User variables**, select **Path** and click **Edit…**.
+4. Click **New** and add:
+   ```
+   C:\Program Files\nodejs\
+   ```
+5. Click **OK** on each window, then open a new terminal and run `node -v` again.
+
+If you used nvm-windows, run `nvm use 22.21.0` and check again.
+
+### Step 3 — Install pnpm
+
+Node comes with **Corepack**, which can install the exact pnpm version this project pins in `package.json`:
+
+```bash
+corepack enable
+pnpm -v
+```
+
+The first `pnpm` command may download the correct version automatically. If `pnpm` is still not found, install it with npm:
+
+```bash
+npm install -g pnpm
+pnpm -v
+```
+
+You are ready when `node -v` and `pnpm -v` both print version numbers. If either command fails, close the terminal, open a new one, and try again.
+
+---
+
 ## Preview the site on your computer
 
-You need [Node.js](https://nodejs.org/) version 22 and [pnpm](https://pnpm.io/). If you are not comfortable with a terminal, ask an AI assistant to run these steps.
+After installing Node.js and pnpm (see above), run:
 
 ```bash
 pnpm install
@@ -213,7 +314,7 @@ The QR codes contain the domain from the settings. If you change the domain late
 | QR code or Save Contact link is missing | Run `pnpm generate` — these files are created during the build |
 | Changes do not appear | Rebuild and refresh; if you are using Netlify, check that the deploy finished |
 | The site will not build | Look for a missing comma, quote, or bracket in the JSON you edited |
-| `pnpm dev` will not start | Run `pnpm cert:generate`; make sure Node 22 and pnpm are installed |
+| `pnpm dev` will not start | Run `pnpm install`, then `pnpm cert:generate`. If `node` or `pnpm` is not found, follow **Install Node.js and pnpm** above |
 | Buttons go to the wrong place | Check `url` in the `ctas` block in both language files |
 | Old links point to the previous domain | Update the domain placeholders, rebuild, and reprint affected QR codes |
 
