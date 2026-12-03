@@ -286,10 +286,11 @@ The finished site is written to `.output/public`.
 
 The site is set up for [Netlify](https://www.netlify.com/). Netlify is already configured to:
 
-- run `npm run generate`
-- publish the `dist` folder
+- install packages with pnpm, using the exact versions in `pnpm-lock.yaml`
+- run `pnpm generate`
+- publish the `.output/public` folder
 
-Connect the repository to a Netlify site once, and every push will rebuild and publish automatically.
+Netlify reads `.nvmrc`, so it builds with the same Node version you use locally. Connect the repository to a Netlify site once, and every push will rebuild and publish automatically.
 
 ### Before you publish
 

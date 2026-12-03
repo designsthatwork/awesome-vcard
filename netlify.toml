@@ -1,6 +1,9 @@
 [build]
-    command = "npm run generate"
-    publish = "dist"
+    command = "pnpm generate"
+    publish = ".output/public"
+
+[build.environment]
+    NODE_VERSION = "22.23.5"
 
 # Legacy routes: real 301s so existing printed QR codes and bookmarks keep
 # working. `force = true` is required because the prerenderer also writes

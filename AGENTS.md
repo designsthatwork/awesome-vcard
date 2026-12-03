@@ -32,7 +32,7 @@ pnpm type-check     # vue-tsc --build
 - There is no test suite and no pre-commit hook. Verify with lint, type-check, and `pnpm generate`.
 - `pnpm build` is an SSR build; the site actually deploys as static via `pnpm generate`.
 - `pnpm dev` serves HTTPS using `./localhost-key.pem` and `./localhost-cert.pem` (gitignored). Missing certs break startup — run `pnpm cert:generate` (requires `mkcert`).
-- Netlify runs `npm run generate` and publishes `dist`, while Nuxt writes `.output/public`. Check both paths if the deploy output looks wrong.
+- Netlify runs `pnpm generate` and publishes `.output/public`. Nuxt also creates a `dist` symlink for compatibility; publish `.output/public` explicitly.
 
 ## Code layout
 
