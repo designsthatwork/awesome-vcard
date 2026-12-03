@@ -12,8 +12,7 @@
     "lint:eslint": "eslint . --fix",
     "type-check": "vue-tsc --build",
     "analyze": "npx nuxi analyze",
-    "project-info": "npx nuxi info",
-    "cert:generate": "mkcert -key-file localhost-key.pem -cert-file localhost-cert.pem localhost 127.0.0.1 ::1"
+    "project-info": "npx nuxi info"
   },
   "devDependencies": {
     "@nuxt/devtools": "^3.4.4",

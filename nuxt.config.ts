@@ -173,10 +173,6 @@ export default defineNuxtConfig({
   devServer: {
     port: 8080,
     host: 'localhost',
-    https: {
-      key: './localhost-key.pem',
-      cert: './localhost-cert.pem'
-    }
   },
 
   compatibilityDate: '2024-12-05',

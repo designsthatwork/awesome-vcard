@@ -20,8 +20,7 @@ This is a **fork of a personal project prepared for non-developers**. Assume the
 
 ```bash
 pnpm install
-pnpm cert:generate  # once, if the localhost certs are missing
-pnpm dev            # https://localhost:8080
+pnpm dev            # http://localhost:8080
 pnpm generate       # full static build -> .output/public; also writes VCF/QR/manifests
 pnpm package        # generate, copy to deployment/, zip as <YYYYMMDDHHiiss>-awesome-vcard.zip
 pnpm lint           # eslint --cache
@@ -32,7 +31,7 @@ pnpm type-check     # vue-tsc --build
 - Node 22.23.5 (`.nvmrc`); Nuxt 4.7 requires Node `^22.22.3 || ^24.15.0 || >=26`. pnpm 12.25.1 is pinned and enforced by `.npmrc` and `package.json`. Use pnpm.
 - There is no test suite and no pre-commit hook. Verify with lint, type-check, and `pnpm generate`.
 - `pnpm build` is an SSR build; the site actually deploys as static via `pnpm generate`.
-- `pnpm dev` serves HTTPS using `./localhost-key.pem` and `./localhost-cert.pem` (gitignored). Missing certs break startup — run `pnpm cert:generate` (requires `mkcert`).
+- `pnpm dev` serves plain HTTP on `http://localhost:8080` (no local certificate needed).
 - Netlify runs `pnpm generate` and publishes `.output/public`. Nuxt also creates a `dist` symlink for compatibility; publish `.output/public` explicitly.
 - `pnpm package` (`scripts/package-site.mjs`) is the no-Git delivery path: it zips `.output/public` into `deployment/` with a local-time timestamp. `deployment/` is gitignored and holds zips only (loose files from older runs are removed); older zips are kept. Uses the `zip` CLI, or `Compress-Archive` on Windows.
 

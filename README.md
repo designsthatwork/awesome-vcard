@@ -264,13 +264,10 @@ After installing Node.js and pnpm (see above), run:
 
 ```bash
 pnpm install
-pnpm cert:generate   # only the first time; requires mkcert
-pnpm dev             # then open https://localhost:8080
+pnpm dev             # then open http://localhost:8080
 ```
 
 Press `Ctrl+C` in the terminal to stop the preview.
-
-The preview uses a local security certificate. If `pnpm dev` complains that a certificate file is missing, run `pnpm cert:generate` first. On macOS you can install `mkcert` with `brew install mkcert`.
 
 To check the exact files that will be published, run:
 
@@ -339,7 +336,7 @@ The QR codes contain the domain from the settings. If you change the domain late
 | QR code or Save Contact link is missing | Run `pnpm generate` — these files are created during the build |
 | Changes do not appear | Rebuild and refresh; if you are using Netlify, check that the deploy finished |
 | The site will not build | Look for a missing comma, quote, or bracket in the JSON you edited |
-| `pnpm dev` will not start | Run `pnpm install`, then `pnpm cert:generate`. If `node` or `pnpm` is not found, follow **Install Node.js and pnpm** above |
+| `pnpm dev` will not start | Run `pnpm install`. If `node` or `pnpm` is not found, follow **Install Node.js and pnpm** above |
 | `pnpm package` does not create a zip | Run `pnpm install` first. On Windows, PowerShell 5 or newer must be available |
 | Buttons go to the wrong place | Check `url` in the `ctas` block in both language files |
 | Old links point to the previous domain | Update the domain placeholders, rebuild, and reprint affected QR codes |
