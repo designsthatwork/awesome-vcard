@@ -76,8 +76,8 @@
             "default": true,
             "order": 1,
             "photo": "/images/ayden-lim-corporate-shot.png",
-            "background": "/images/bg-image-35.jpeg",
-            "scanBackground": "/images/bg-image-30.jpeg",
+            "background": "/images/bg-image-25.jpeg",
+            "scanBackground": "/images/bg-image-42.jpeg",
             "a11y": {
                 "saveContact": "保存到通讯录",
                 "qrCode": "二维码，扫描后打开 Ayden Lim 的电子名片"
@@ -148,7 +148,7 @@
         "betty-chew": {
             "order": 2,
             "photo": "/images/betty-chew-corporate-shot.png",
-            "background": "/images/bg-image-21.jpeg",
+            "background": "/images/bg-image-42.jpeg",
             "scanBackground": "/images/bg-image-25.jpeg",
             "a11y": {
                 "saveContact": "保存到通讯录",
@@ -221,7 +221,7 @@
             "order": 3,
             "photo": "/images/pheobe-kuan-corporate-shot.png",
             "background": "/images/bg-image-42.jpeg",
-            "scanBackground": "/images/bg-image-51.jpeg",
+            "scanBackground": "/images/bg-image-25.jpeg",
             "a11y": {
                 "saveContact": "保存到通讯录",
                 "qrCode": "二维码，扫描后打开 Pheobe Kuan 的电子名片"
