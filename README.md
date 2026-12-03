@@ -161,7 +161,7 @@ These files are created automatically when you rebuild — do not create or edit
 
 The site is built with two free tools: **Node.js** (runs the build) and **pnpm** (installs the project's packages). You only need to install them once.
 
-This project expects **Node.js 22.21.0** (the version in `.nvmrc`). Newer Node versions usually work, but 22.21.0 is the tested version.
+This project expects **Node.js 22.23.5** (the version in `.nvmrc`). Newer Node versions usually work, but 22.23.5 is the tested version. Do not install anything older than 22.22.3 — the site framework refuses to build with it.
 
 ### Step 1 — Install Node.js
 
@@ -175,7 +175,7 @@ This project expects **Node.js 22.21.0** (the version in `.nvmrc`). Newer Node v
    - On Windows, keep the **"Add to PATH"** option ticked.
 4. Close and reopen your terminal afterwards.
 
-If the download page offers a newer LTS version, that is fine for most tasks. To match this project exactly, use Option B or C to install 22.21.0.
+If the download page offers a newer LTS version, that is fine for most tasks. To match this project exactly, use Option B or C to install 22.23.5.
 
 **Option B: Homebrew (macOS)**
 
@@ -191,8 +191,8 @@ Homebrew installs Node 22 in a separate folder. Add it to your PATH (see Step 2)
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 # close and reopen the terminal, then:
-nvm install 22.21.0
-nvm use 22.21.0
+nvm install 22.23.5
+nvm use 22.23.5
 ```
 
 On Windows, use [nvm-windows](https://github.com/coreybutler/nvm-windows) instead.
@@ -206,7 +206,7 @@ node -v
 npm -v
 ```
 
-You should see something like `v22.21.0` and a version number for npm. If you see "command not found" or "not recognized", Node is installed but not on your PATH.
+You should see something like `v22.23.5` and a version number for npm. If you see "command not found" or "not recognized", Node is installed but not on your PATH.
 
 **macOS / Linux**
 
@@ -236,7 +236,7 @@ Then run `node -v` again. If you installed with nvm, make sure your `~/.zshrc` c
    ```
 5. Click **OK** on each window, then open a new terminal and run `node -v` again.
 
-If you used nvm-windows, run `nvm use 22.21.0` and check again.
+If you used nvm-windows, run `nvm use 22.23.5` and check again.
 
 ### Step 3 — Install pnpm
 
