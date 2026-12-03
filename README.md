@@ -269,6 +269,12 @@ pnpm dev             # then open http://localhost:8080
 
 Press `Ctrl+C` in the terminal to stop the preview.
 
+The preview runs over plain **HTTP**, so it needs no certificate and you do not need to install `mkcert`. If you have an old bookmark or habit pointing at `https://localhost:8080`, change it to:
+
+```
+http://localhost:8080
+```
+
 To check the exact files that will be published, run:
 
 ```bash
