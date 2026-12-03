@@ -117,13 +117,13 @@ export default defineNuxtConfig({
     locales: [
       {
         code: 'en-sg',
-        iso: 'en-SG',
+        language: 'en-SG',
         name: 'English',
         file: 'en-SG.json'
       },
       {
         code: 'zh-sg',
-        iso: 'zh-SG',
+        language: 'zh-SG',
         name: '简体中文',
         file: 'zh-SG.json'
       }

@@ -93,7 +93,8 @@ export interface ConsultantLocale {
   prefix: string
   /** Suffix used for generated assets: vcf, QR SVGs and webmanifests */
   assetSuffix: string
-  iso: string
+  /** BCP47 language tag used for SEO features */
+  language: string
 }
 
 export const CONSULTANT_LOCALES: ConsultantLocale[] = [
@@ -102,14 +103,14 @@ export const CONSULTANT_LOCALES: ConsultantLocale[] = [
     file: 'en-SG.json',
     prefix: '',
     assetSuffix: LOCALE_ASSET_SUFFIXES['en-sg'],
-    iso: 'en-SG',
+    language: 'en-SG',
   },
   {
     code: 'zh-sg',
     file: 'zh-SG.json',
     prefix: 'zh-sg/',
     assetSuffix: LOCALE_ASSET_SUFFIXES['zh-sg'],
-    iso: 'zh-SG',
+    language: 'zh-SG',
   },
 ]
 

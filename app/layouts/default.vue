@@ -98,8 +98,9 @@ useHead(() => ({
     dir: i18nHead.value.htmlAttrs?.dir as "ltr" | "rtl" | "auto" | undefined
   },
   link: i18nHead.value.link?.filter(link => {
-    const supportedHreflangs = locales.value.map(l => (l as { iso?: string; code: string }).iso || (l as { code: string }).code)
-    return (link.hreflang && supportedHreflangs.includes(link.hreflang)) || link.hreflang === 'x-default'
+    const supportedHreflangs = locales.value.map(l => (l as { language?: string; code: string }).language || (l as { code: string }).code)
+    const hreflang = 'hreflang' in link ? link.hreflang : undefined
+    return (hreflang && supportedHreflangs.includes(hreflang)) || hreflang === 'x-default'
   })?.map(link => {
     if (link.href && typeof link.href === 'string') {
       return {
