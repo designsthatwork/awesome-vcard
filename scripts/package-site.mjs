@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 /**
- * Copies the generated static site into ./deployment and zips it as
+ * Zips the generated static site into ./deployment as
  * `<YYYYMMDDHHiiss>-awesome-vcard.zip`.
  *
  * This exists so the site can be published without Git: upload the zip to a
  * service such as Netlify Drop, or unzip it and upload the folder anywhere
  * that serves static files.
  *
- * Run it through `pnpm package`, which builds the site first.
+ * deployment/ only ever contains zip files; the build itself stays in
+ * .output/public. Run it through `pnpm package`, which builds the site first.
  */
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -41,13 +42,11 @@ function removeJunkFiles(dir) {
 
 removeJunkFiles(sourceDir)
 
-// Replace the loose site files from a previous run, but keep earlier zips.
+// deployment/ holds zips only: drop anything left over from older runs.
 for (const entry of readdirSync(outputDir)) {
   if (entry.endsWith('.zip')) continue
   rmSync(join(outputDir, entry), { recursive: true, force: true })
 }
-
-cpSync(sourceDir, outputDir, { recursive: true })
 
 const now = new Date()
 const pad = value => String(value).padStart(2, '0')
@@ -62,8 +61,8 @@ const timestamp = [
 
 const archiveName = `${timestamp}-${archiveBaseName}.zip`
 const archivePath = join(outputDir, archiveName)
-// Zip from the untouched build output into a temporary file outside it, so the
-// archive can never contain itself, then move it into ./deployment.
+// Zip the build output into a temporary file outside it, so the archive can
+// never contain itself, then move it into ./deployment.
 const temporaryPath = join(projectRoot, `.${archiveName}`)
 
 const zipResult = process.platform === 'win32'
@@ -91,6 +90,6 @@ console.log(`Location: ${outputDir}`)
 console.log('')
 console.log('To publish without Git, upload that zip to a static host:')
 console.log('  - Netlify Drop: https://app.netlify.com/drop')
-console.log('  - Any host that accepts a folder or zip of static files')
+console.log('  - Any host that accepts a zip of static files')
 console.log('')
-console.log('The unzipped copy of the current site is in the same folder.')
+console.log('Unzip it first if the host expects a folder instead of a zip.')

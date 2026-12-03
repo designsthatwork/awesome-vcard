@@ -303,16 +303,16 @@ pnpm package
 This command:
 
 1. builds the site (the same as `pnpm generate`),
-2. copies the finished site into the `deployment/` folder,
-3. creates a zip named with the date and time, for example:
+2. creates a zip named with the date and time, for example:
 
 ```
 deployment/20261203153045-awesome-vcard.zip
 ```
 
-Upload that zip to [Netlify Drop](https://app.netlify.com/drop), or unzip it and upload the folder to any static host or control panel. The site files sit at the **root** of the zip, so `index.html` is at the top level — do not upload the `deployment` folder itself.
+Upload that zip to [Netlify Drop](https://app.netlify.com/drop), or unzip it and upload the folder to any static host or control panel. The site files sit at the **root** of the zip, so `index.html` is at the top level.
 
-- Each run keeps older zips, which is handy for rolling back; the unzipped copy in `deployment/` is always the newest build.
+- `deployment/` contains **zip files only** — the generated site itself stays in `.output/public`.
+- Each run adds a new zip and keeps older ones, which is handy for rolling back.
 - The timestamp uses your computer's local time, so the newest file sorts last.
 - The `deployment/` folder is ignored by Git and safe to delete at any time.
 
