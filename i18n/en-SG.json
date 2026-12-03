@@ -1,0 +1,293 @@
+{
+    "ui": {
+        "error": {
+            "title": "Something went wrong",
+            "notFound": "Page not found",
+            "generic": "An error occurred",
+            "backHome": "Go back home"
+        }
+    },
+    "a11y": {
+        "skipToMainContent": "Skip to main content",
+        "selectLanguage": "Select Language",
+        "backgroundImage": "Professional background image for a planning consultant",
+        "contactInfo": "Contact and Information Links"
+    },
+    "common": {
+        "branding": {
+            "logo": "/images/your-business-logo.svg",
+            "name": "Our Business",
+            "website": "https://yourdomainname.com/"
+        },
+        "colors": {
+            "primary": "#123f3a",
+            "accents": {
+                "base": "#0f766e",
+                "soft": "#99f6e4",
+                "icon": "#5eead4"
+            },
+            "avatarBackground": "#9ca3af",
+            "backgroundFallback": "#123f3a"
+        },
+        "backgrounds": {
+            "listing": "/images/bg-image-25.jpeg",
+            "consultant": "/images/bg-image-42.jpeg",
+            "scan": "/images/bg-image-25.jpeg"
+        },
+        "pwa": {
+            "name": "VCard QR",
+            "shortName": "VCard QR",
+            "statusBarStyle": "black-translucent",
+            "appleTouchIcon": "/icons/icon-180.png",
+            "icons": [
+                {
+                    "src": "/icons/icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png",
+                    "purpose": "any"
+                },
+                {
+                    "src": "/icons/icon-512.png",
+                    "sizes": "512x512",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        },
+        "seo": {
+            "title": "Planning Consultants Singapore",
+            "description": "Trusted Planning Consultants in Singapore, helping individuals and families make clear, thoughtful decisions at their own pace."
+        }
+    },
+    "consultantDirectory": {
+        "meta": {
+            "title": "Our Consultants {'|'} Our Business",
+            "description": "Meet the consultants at Our Business and connect with the consultant best suited to your planning needs."
+        },
+        "heading": "Our Consultants",
+        "intro": "Meet the team at Our Business. Choose a consultant to view their digital contact card and connect with them directly.",
+        "a11y": {
+            "list": "Consultant directory",
+            "viewProfile": "View {name}'s profile"
+        }
+    },
+    "consultants": {
+        "ayden-lim": {
+            "default": true,
+            "order": 1,
+            "photo": "/images/ayden-lim-corporate-shot.png",
+            "background": "/images/bg-image-25.jpeg",
+            "scanBackground": "/images/bg-image-42.jpeg",
+            "a11y": {
+                "saveContact": "Save Ayden Lim to your contacts",
+                "qrCode": "QR code that opens Ayden Lim's digital contact card"
+            },
+            "info": {
+                "name": "Ayden Lim",
+                "title": "Planning Consultant",
+                "country": "SG",
+                "locality": "Singapore",
+                "prefix": "+65",
+                "mobile": "80000000",
+                "email": "aydenlim{'@'}yourdomainname.com",
+                "web": "https://yourdomainname.com/?utm_source=vcardweb&utm_medium=referral",
+                "vcardUrl": "https://yourdomainname.com/?utm_source=vcard&utm_medium=referral"
+            },
+            "meta": {
+                "title": "Planning Consultant {'|'} Ayden Lim",
+                "description": "Ayden Lim is a Singapore-based Planning Consultant"
+            },
+            "content": {
+                "executiveSummary": "I work with individuals and families in Singapore who want to plan important decisions calmly and at their own pace.",
+                "uspSummary": "Planning isn’t about having all the answers. It’s about clarity, consideration, and making sure the people you care about understand what matters to you.",
+                "quote": "&ldquo;Let’s start a simple planning conversation. Take your time. Here are a few ways to get started.&rdquo;",
+                "expertise": "Strategic Planning, Personal Planning, Financial Planning, Retirement Planning"
+            },
+            "ctas": [
+                {
+                    "id": "faq",
+                    "title": "About Planning",
+                    "url": "https://yourdomainname.com/services/?utm_source=vcardweb&utm_medium=referral",
+                    "target": null,
+                    "ariaLabel": "About Planning",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>"
+                },
+                {
+                    "id": "whatsapp",
+                    "title": "WhatsApp me",
+                    "url": "https://wa.me/658000000",
+                    "target": "_blank",
+                    "ariaLabel": "Contact me on WhatsApp",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\" /></svg>"
+                },
+                {
+                    "id": "phone",
+                    "title": "Talk to me",
+                    "url": "tel:+6580000000",
+                    "target": null,
+                    "ariaLabel": "Talk to me",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /></svg>"
+                },
+                {
+                    "id": "email",
+                    "title": "Send me a question",
+                    "url": "mailto:aydenlim{'@'}yourdomainname.com",
+                    "target": null,
+                    "ariaLabel": "Send me a question",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"
+                },
+                {
+                    "id": "vcf",
+                    "title": "Save Contact",
+                    "ariaLabel": "Save Contact",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"/></svg>",
+                    "download": true
+                }
+            ]
+        },
+        "betty-chew": {
+            "order": 2,
+            "photo": "/images/betty-chew-corporate-shot.png",
+            "background": "/images/bg-image-42.jpeg",
+            "scanBackground": "/images/bg-image-25.jpeg",
+            "a11y": {
+                "saveContact": "Save Betty Chew to your contacts",
+                "qrCode": "QR code that opens Betty Chew's digital contact card"
+            },
+            "info": {
+                "name": "Betty Chew",
+                "title": "Planning Consultant",
+                "country": "SG",
+                "locality": "Singapore",
+                "prefix": "+65",
+                "mobile": "80000001",
+                "email": "bettychew{'@'}yourdomainname.com",
+                "web": "https://yourdomainname.com/?utm_source=vcardweb&utm_medium=referral",
+                "vcardUrl": "https://yourdomainname.com/?utm_source=vcard&utm_medium=referral"
+            },
+            "meta": {
+                "title": "Planning Consultant {'|'} Betty Chew",
+                "description": "Betty Chew is a Singapore-based Planning Consultant"
+            },
+            "content": {
+                "executiveSummary": "I help families and individuals in Singapore turn scattered concerns into a clear, practical plan they can act on with confidence.",
+                "uspSummary": "Good planning starts with listening. I take time to understand what matters to you, then build a plan around your priorities, not a template.",
+                "quote": "&ldquo;Every plan starts with a conversation. Bring your questions — we will take it one step at a time.&rdquo;",
+                "expertise": "Family Planning, Personal Planning, Financial Planning, Estate Planning"
+            },
+            "ctas": [
+                {
+                    "id": "faq",
+                    "title": "About Planning",
+                    "url": "https://yourdomainname.com/services/?utm_source=vcardweb&utm_medium=referral",
+                    "target": null,
+                    "ariaLabel": "About Planning",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>"
+                },
+                {
+                    "id": "whatsapp",
+                    "title": "WhatsApp me",
+                    "url": "https://wa.me/6580000001",
+                    "target": "_blank",
+                    "ariaLabel": "Contact me on WhatsApp",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\" /></svg>"
+                },
+                {
+                    "id": "phone",
+                    "title": "Talk to me",
+                    "url": "tel:+6580000001",
+                    "target": null,
+                    "ariaLabel": "Talk to me",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /></svg>"
+                },
+                {
+                    "id": "email",
+                    "title": "Send me a question",
+                    "url": "mailto:bettychew{'@'}yourdomainname.com",
+                    "target": null,
+                    "ariaLabel": "Send me a question",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"
+                },
+                {
+                    "id": "vcf",
+                    "title": "Save Contact",
+                    "ariaLabel": "Save Contact",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"/></svg>",
+                    "download": true
+                }
+            ]
+        },
+        "pheobe-kuan": {
+            "order": 3,
+            "photo": "/images/pheobe-kuan-corporate-shot.png",
+            "background": "/images/bg-image-42.jpeg",
+            "scanBackground": "/images/bg-image-25.jpeg",
+            "a11y": {
+                "saveContact": "Save Pheobe Kuan to your contacts",
+                "qrCode": "QR code that opens Pheobe Kuan's digital contact card"
+            },
+            "info": {
+                "name": "Pheobe Kuan",
+                "title": "Planning Consultant",
+                "country": "SG",
+                "locality": "Singapore",
+                "prefix": "+65",
+                "mobile": "80000002",
+                "email": "pheobekuan{'@'}yourdomainname.com",
+                "web": "https://yourdomainname.com/?utm_source=vcardweb&utm_medium=referral",
+                "vcardUrl": "https://yourdomainname.com/?utm_source=vcard&utm_medium=referral"
+            },
+            "meta": {
+                "title": "Planning Consultant {'|'} Pheobe Kuan",
+                "description": "Pheobe Kuan is a Singapore-based Planning Consultant"
+            },
+            "content": {
+                "executiveSummary": "I work with working adults and retirees in Singapore who want a realistic plan for the years ahead — one that balances today’s needs with tomorrow’s goals.",
+                "uspSummary": "Planning works best when it fits real life. Together we look at your priorities, your timeline, and the trade-offs, so the plan is something you can actually keep.",
+                "quote": "&ldquo;A good plan should feel manageable. Let’s find the version that works for you.&rdquo;",
+                "expertise": "Retirement Planning, Financial Planning, Personal Planning, Healthcare Planning"
+            },
+            "ctas": [
+                {
+                    "id": "faq",
+                    "title": "About Planning",
+                    "url": "https://yourdomainname.com/services/?utm_source=vcardweb&utm_medium=referral",
+                    "target": null,
+                    "ariaLabel": "About Planning",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>"
+                },
+                {
+                    "id": "whatsapp",
+                    "title": "WhatsApp me",
+                    "url": "https://wa.me/6580000002",
+                    "target": "_blank",
+                    "ariaLabel": "Contact me on WhatsApp",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\" /></svg>"
+                },
+                {
+                    "id": "phone",
+                    "title": "Talk to me",
+                    "url": "tel:+6580000002",
+                    "target": null,
+                    "ariaLabel": "Talk to me",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /></svg>"
+                },
+                {
+                    "id": "email",
+                    "title": "Send me a question",
+                    "url": "mailto:pheobekuan{'@'}yourdomainname.com",
+                    "target": null,
+                    "ariaLabel": "Send me a question",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"
+                },
+                {
+                    "id": "vcf",
+                    "title": "Save Contact",
+                    "ariaLabel": "Save Contact",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"/></svg>",
+                    "download": true
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,293 @@
+{
+    "ui": {
+        "error": {
+            "title": "出现问题",
+            "notFound": "找不到页面",
+            "generic": "发生错误",
+            "backHome": "返回首页"
+        }
+    },
+    "a11y": {
+        "skipToMainContent": "跳至主要内容",
+        "selectLanguage": "选择语言",
+        "backgroundImage": "专业背景图片，展示规划顾问",
+        "contactInfo": "联系与资讯链接"
+    },
+    "common": {
+        "branding": {
+            "logo": "/images/your-business-logo.svg",
+            "name": "Our Business",
+            "website": "https://yourdomainname.com/"
+        },
+        "colors": {
+            "primary": "#123f3a",
+            "accents": {
+                "base": "#0f766e",
+                "soft": "#99f6e4",
+                "icon": "#5eead4"
+            },
+            "avatarBackground": "#9ca3af",
+            "backgroundFallback": "#123f3a"
+        },
+        "backgrounds": {
+            "listing": "/images/bg-image-25.jpeg",
+            "consultant": "/images/bg-image-42.jpeg",
+            "scan": "/images/bg-image-25.jpeg"
+        },
+        "pwa": {
+            "name": "VCard QR",
+            "shortName": "VCard QR",
+            "statusBarStyle": "black-translucent",
+            "appleTouchIcon": "/icons/icon-180.png",
+            "icons": [
+                {
+                    "src": "/icons/icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png",
+                    "purpose": "any"
+                },
+                {
+                    "src": "/icons/icon-512.png",
+                    "sizes": "512x512",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        },
+        "seo": {
+            "title": "新加坡规划顾问",
+            "description": "值得信赖的新加坡规划顾问，协助个人与家庭从容、周全地作出决定。"
+        }
+    },
+    "consultantDirectory": {
+        "meta": {
+            "title": "我们的顾问 {'|'} Our Business",
+            "description": "认识 Our Business 的顾问团队，联系最适合您规划需求的顾问。"
+        },
+        "heading": "我们的顾问",
+        "intro": "认识 Our Business 的顾问团队。选择一位顾问，查看其电子名片并直接联系。",
+        "a11y": {
+            "list": "顾问目录",
+            "viewProfile": "查看 {name} 的个人资料"
+        }
+    },
+    "consultants": {
+        "ayden-lim": {
+            "default": true,
+            "order": 1,
+            "photo": "/images/ayden-lim-corporate-shot.png",
+            "background": "/images/bg-image-35.jpeg",
+            "scanBackground": "/images/bg-image-30.jpeg",
+            "a11y": {
+                "saveContact": "保存到通讯录",
+                "qrCode": "二维码，扫描后打开 Ayden Lim 的电子名片"
+            },
+            "info": {
+                "name": "Ayden Lim 林咏智",
+                "title": "规划顾问",
+                "country": "SG",
+                "locality": "新加坡",
+                "prefix": "+65",
+                "mobile": "80000000",
+                "email": "aydenlim{'@'}yourdomainname.com",
+                "web": "https://yourdomainname.com/zh-sg/?utm_source=vcardweb&utm_medium=referral",
+                "vcardUrl": "https://yourdomainname.com/zh-sg/?utm_source=vcard&utm_medium=referral"
+            },
+            "meta": {
+                "title": "新加坡规划顾问 {'|'} Ayden Lim",
+                "description": "Ayden Lim 是新加坡的规划顾问"
+            },
+            "content": {
+                "executiveSummary": "我在新加坡与个人及家庭同行，协助他们以平静的心态，在自己的节奏中规划重要的人生决定。",
+                "uspSummary": "规划不是要把所有答案都想好，而是为了清晰、周全，并让你所在意的人真正理解什么对你最重要。",
+                "quote": "&ldquo;让我们开始一场简单的规划对话。慢慢来，以下是几种开始的方式。&rdquo;",
+                "expertise": "策略规划, 个人规划, 财务规划, 退休规划"
+            },
+            "ctas": [
+                {
+                    "id": "faq",
+                    "title": "了解规划",
+                    "url": "https://yourdomainname.com/zh-sg/services/?utm_source=vcardweb&utm_medium=referral",
+                    "target": null,
+                    "ariaLabel": "了解规划",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>"
+                },
+                {
+                    "id": "whatsapp",
+                    "title": "WhatsApp 联系我",
+                    "url": "https://wa.me/6588015713",
+                    "target": "_blank",
+                    "ariaLabel": "通过 WhatsApp 联系我",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\" /></svg>"
+                },
+                {
+                    "id": "phone",
+                    "title": "直接与我通话",
+                    "url": "tel:+6588015713",
+                    "target": null,
+                    "ariaLabel": "直接与我通话",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /></svg>"
+                },
+                {
+                    "id": "email",
+                    "title": "向我提问",
+                    "url": "mailto:aydenlim{'@'}yourdomainname.com",
+                    "target": null,
+                    "ariaLabel": "向我提问",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"
+                },
+                {
+                    "id": "vcf",
+                    "title": "保存联系人",
+                    "ariaLabel": "保存联系人",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"/></svg>",
+                    "download": true
+                }
+            ]
+        },
+        "betty-chew": {
+            "order": 2,
+            "photo": "/images/betty-chew-corporate-shot.png",
+            "background": "/images/bg-image-21.jpeg",
+            "scanBackground": "/images/bg-image-25.jpeg",
+            "a11y": {
+                "saveContact": "保存到通讯录",
+                "qrCode": "二维码，扫描后打开 Betty Chew 的电子名片"
+            },
+            "info": {
+                "name": "Betty Chew 周贝蒂",
+                "title": "规划顾问",
+                "country": "SG",
+                "locality": "新加坡",
+                "prefix": "+65",
+                "mobile": "80000001",
+                "email": "bettychew{'@'}yourdomainname.com",
+                "web": "https://yourdomainname.com/zh-sg/?utm_source=vcardweb&utm_medium=referral",
+                "vcardUrl": "https://yourdomainname.com/zh-sg/?utm_source=vcard&utm_medium=referral"
+            },
+            "meta": {
+                "title": "新加坡规划顾问 {'|'} Betty Chew",
+                "description": "Betty Chew 是新加坡的规划顾问"
+            },
+            "content": {
+                "executiveSummary": "我协助新加坡的家庭与个人，把零散的想法整理成清晰、可行的规划，让他们更有信心地迈出下一步。",
+                "uspSummary": "好的规划从倾听开始。我会先了解什么对你最重要，再围绕你的优先事项制定计划，而不是套用模板。",
+                "quote": "&ldquo;每个规划都从一次对话开始。带着你的问题来，我们一步一步来。&rdquo;",
+                "expertise": "家庭规划, 个人规划, 财务规划, 遗产规划"
+            },
+            "ctas": [
+                {
+                    "id": "faq",
+                    "title": "了解规划",
+                    "url": "https://yourdomainname.com/zh-sg/services/?utm_source=vcardweb&utm_medium=referral",
+                    "target": null,
+                    "ariaLabel": "了解规划",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>"
+                },
+                {
+                    "id": "whatsapp",
+                    "title": "WhatsApp 联系我",
+                    "url": "https://wa.me/6580000001",
+                    "target": "_blank",
+                    "ariaLabel": "通过 WhatsApp 联系我",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\" /></svg>"
+                },
+                {
+                    "id": "phone",
+                    "title": "直接与我通话",
+                    "url": "tel:+6580000001",
+                    "target": null,
+                    "ariaLabel": "直接与我通话",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /></svg>"
+                },
+                {
+                    "id": "email",
+                    "title": "向我提问",
+                    "url": "mailto:bettychew{'@'}yourdomainname.com",
+                    "target": null,
+                    "ariaLabel": "向我提问",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"
+                },
+                {
+                    "id": "vcf",
+                    "title": "保存联系人",
+                    "ariaLabel": "保存联系人",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"/></svg>",
+                    "download": true
+                }
+            ]
+        },
+        "pheobe-kuan": {
+            "order": 3,
+            "photo": "/images/pheobe-kuan-corporate-shot.png",
+            "background": "/images/bg-image-42.jpeg",
+            "scanBackground": "/images/bg-image-51.jpeg",
+            "a11y": {
+                "saveContact": "保存到通讯录",
+                "qrCode": "二维码，扫描后打开 Pheobe Kuan 的电子名片"
+            },
+            "info": {
+                "name": "Pheobe Kuan 关菲比",
+                "title": "规划顾问",
+                "country": "SG",
+                "locality": "新加坡",
+                "prefix": "+65",
+                "mobile": "80000002",
+                "email": "pheobekuan{'@'}yourdomainname.com",
+                "web": "https://yourdomainname.com/zh-sg/?utm_source=vcardweb&utm_medium=referral",
+                "vcardUrl": "https://yourdomainname.com/zh-sg/?utm_source=vcard&utm_medium=referral"
+            },
+            "meta": {
+                "title": "新加坡规划顾问 {'|'} Pheobe Kuan",
+                "description": "Pheobe Kuan 是新加坡的规划顾问"
+            },
+            "content": {
+                "executiveSummary": "我协助新加坡的在职人士与退休人士，为未来几年制定切合实际的规划，在当下的需要与未来的目标之间取得平衡。",
+                "uspSummary": "真正有用的规划要贴合生活。我们会一起梳理你的优先事项、时间表与取舍，让这份规划能够长期执行。",
+                "quote": "&ldquo;好的规划应该让人感到从容。让我们一起找到适合你的方式。&rdquo;",
+                "expertise": "退休规划, 财务规划, 个人规划, 医疗规划"
+            },
+            "ctas": [
+                {
+                    "id": "faq",
+                    "title": "了解规划",
+                    "url": "https://yourdomainname.com/zh-sg/services/?utm_source=vcardweb&utm_medium=referral",
+                    "target": null,
+                    "ariaLabel": "了解规划",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>"
+                },
+                {
+                    "id": "whatsapp",
+                    "title": "WhatsApp 联系我",
+                    "url": "https://wa.me/6580000002",
+                    "target": "_blank",
+                    "ariaLabel": "通过 WhatsApp 联系我",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\" /></svg>"
+                },
+                {
+                    "id": "phone",
+                    "title": "直接与我通话",
+                    "url": "tel:+6580000002",
+                    "target": null,
+                    "ariaLabel": "直接与我通话",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /></svg>"
+                },
+                {
+                    "id": "email",
+                    "title": "向我提问",
+                    "url": "mailto:pheobekuan{'@'}yourdomainname.com",
+                    "target": null,
+                    "ariaLabel": "向我提问",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"
+                },
+                {
+                    "id": "vcf",
+                    "title": "保存联系人",
+                    "ariaLabel": "保存联系人",
+                    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"/></svg>",
+                    "download": true
+                }
+            ]
+        }
+    }
+}

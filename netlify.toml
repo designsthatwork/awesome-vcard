@@ -1,0 +1,62 @@
+[build]
+    command = "npm run generate"
+    publish = "dist"
+
+# Legacy routes: real 301s so existing printed QR codes and bookmarks keep
+# working. `force = true` is required because the prerenderer also writes
+# redirect HTML for these paths.
+[[redirects]]
+    from = "/"
+    to = "/consultant/ayden-lim/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/scan"
+    to = "/consultant/ayden-lim/scan/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/scan/"
+    to = "/consultant/ayden-lim/scan/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/zh-sg"
+    to = "/zh-sg/consultant/ayden-lim/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/zh-sg/"
+    to = "/zh-sg/consultant/ayden-lim/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/zh-sg/scan"
+    to = "/zh-sg/consultant/ayden-lim/scan/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/zh-sg/scan/"
+    to = "/zh-sg/consultant/ayden-lim/scan/"
+    status = 301
+    force = true
+
+[[headers]]
+    for = "/*.webmanifest"
+    [headers.values]
+        Content-Type = "application/manifest+json"
+
+[[headers]]
+    for = "/*"
+    [headers.values]
+        X-Robots-Tag = "index, follow"
+        Strict-Transport-Security = "max-age=31536000;includeSubDomains"
+        X-Frame-Options = "SAMEORIGIN"
+        Referrer-Policy = "strict-origin-when-cross-origin"
+        Permissions-Policy = "geolocation=(), microphone=(), camera=()"

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Critical fonts only */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/google-sans-v67-latin-regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/fonts/google-sans-v67-latin-600.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/google-sans-v67-latin-700.woff2') format('woff2');
+  font-display: swap;
+}
+
+/*
+// Tailwind 4 should not be used with SASS, therefor SASS definitions should not use @apply: https://tailwindcss.com/docs/compatibility#sass-less-and-stylus
+// However SCSS can be use full in addition in some cases (or of course instead of tailwind if this is what you prefer)
+*/
+
+@theme {
+  /* You can overwrite exiting tailwind utility classes */
+  --font-sans: 'Google Sans', system-ui, sans-serif;
+}
+
+@layer utilities {
+  /* In Tailwind v3, any custom classes you defined within @layer utilities or @layer components would get picked up by Tailwind as a true utility class and would automatically work with variants like hover, focus, or lg with the difference being that @layer components would always come first in the generated stylesheet. */
+  
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  .not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: revert;
+    margin: revert;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    border: revert;
+  }
+}

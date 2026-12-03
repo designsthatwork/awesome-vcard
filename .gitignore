@@ -1,0 +1,52 @@
+*.log
+.nuxt
+.output
+.eslintcache
+.env
+nuxt.d.ts
+
+# compiled output
+/dist
+/storybook-static
+/node_modules
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# Tests
+/coverage
+/.nyc_output
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.code-workspace
+
+# IDE - VSCode
+.vercel
+
+# Generated vCards, QR codes, webmanifests, scan-page manifest and service workers
+public/vcf/
+public/images/qr/
+public/consultants.json
+public/manifest-scan-*.webmanifest
+public/sw-scan.js
+public/**/consultant/sw.js
+
+# Generated Google Fonts
+assets/fonts/
+
+localhost-key.pem
+localhost-cert.pem

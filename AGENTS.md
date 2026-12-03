@@ -1,0 +1,78 @@
+# AGENTS.md
+
+Guidance for OpenCode sessions in this repository.
+
+This is a **fork of a personal project prepared for non-developers**. Assume the person asking may not read code: prefer small, content-level changes and plain-language explanations over refactors. Do not add dependencies, tests, or state management unless explicitly asked.
+
+## What the site is
+
+- Nuxt 4 (Vue 3 + TypeScript + Tailwind v4) static bilingual vCard microsite. Brand and domain are placeholders (`Our Business`, `yourdomainname.com`); the project deploys to Netlify at `https://vcard.yourdomainname.com/`.
+- Per locale: `/consultant/` directory, `/consultant/<slug>/` vCard, `/consultant/<slug>/scan/` QR + installable PWA page. Chinese is prefixed with `/zh-sg/`.
+- Legacy `/` and `/scan` 301-redirect to the consultant marked `default: true`.
+
+## Source of truth
+
+- **All content and site settings live in `i18n/en-SG.json` and `i18n/zh-SG.json`.** There is no CMS or database.
+- `README.md` is the plain-language guide for non-developers; this file is the technical source of truth if they disagree.
+- `source/` holds design references only; it is not built.
+
+## Commands
+
+```bash
+pnpm install
+pnpm cert:generate  # once, if the localhost certs are missing
+pnpm dev            # https://localhost:8080
+pnpm generate       # full static build -> .output/public; also writes VCF/QR/manifests
+pnpm lint           # eslint --cache
+pnpm lint:eslint    # eslint --fix
+pnpm type-check     # vue-tsc --build
+```
+
+- Node 22.21.0 (`.nvmrc`); pnpm 10.20.0 is pinned and enforced by `.npmrc`. Use pnpm.
+- There is no test suite and no pre-commit hook. Verify with lint, type-check, and `pnpm generate`.
+- `pnpm build` is an SSR build; the site actually deploys as static via `pnpm generate`.
+- `pnpm dev` serves HTTPS using `./localhost-key.pem` and `./localhost-cert.pem` (gitignored). Missing certs break startup — run `pnpm cert:generate` (requires `mkcert`).
+- Netlify runs `npm run generate` and publishes `dist`, while Nuxt writes `.output/public`. Check both paths if the deploy output looks wrong.
+
+## Code layout
+
+- `lib/consultant-settings.ts` is client-safe (no Node imports) and holds `common` types/defaults; `lib/consultants.ts` is build-time/Node-only (`fs`) and is imported by `nuxt.config.ts` and `modules/consultant-generator.ts`. Don't import Node APIs into app code.
+- `app/composables/useConsultant.ts` resolves the slug against the current locale's messages and 404s unknown slugs.
+- `app/middleware/consultant-background.ts` sets the dynamic background in `route.meta`; `definePageMeta` cannot do this.
+
+## Editing content (the usual task)
+
+- Every consultant is a `consultants.<slug>` block in **both** locale files. Structural fields (`default`, `order`, `photo`, `background`, `scanBackground`) must be identical across locales; translate only the copy.
+- The `common` block is duplicated per locale too; keep language-neutral values (`colors`, `backgrounds`, `pwa`, URLs) identical.
+- Preserve vue-i18n escaping: write `@` as `{'@'}` and `|` as `{'|'}` inside JSON strings (emails, page titles). The vCard generator strips `{'@'}` from emails.
+- CTAs are data-driven under `ctas`: `id`, `title`, `url`, `target`, `ariaLabel`, optional `icon`, optional `download`. `icon` may be inline SVG (starts with `<`), an image path/URL, or empty for a text-only button. The save-contact CTA omits `url`; the page derives it at runtime from the slug and locale as `/vcf/<slug>-<en|zh>.vcf`.
+- Adding a consultant: copy a block in both JSON files, set `order`, put images under `public/images/` (paths are relative to `/public`), then run `pnpm generate`. No page or route files are needed.
+- To move the legacy URLs, set `default: true` on exactly one consultant **and** update the static 301 targets in `netlify.toml`. Nuxt `routeRules` follow the flag; the Netlify redirects are hard-coded.
+- Per-consultant `background` / `scanBackground` override `common.backgrounds`; an empty string inherits the common value.
+
+## Generated assets — never hand-edit
+
+`modules/consultant-generator.ts` runs on `build:before` and writes, per consultant and locale:
+
+- `public/vcf/<slug>-<en|zh>.vcf` (vCard 3.0)
+- `public/images/qr/<slug>-<en|zh>.svg` (QR to the localized page with `utm_source=qrcode`)
+- `public/manifest-scan-<slug>-<en|zh>.webmanifest`
+- `public/consultants.json` (scan-page manifest) and `public/consultant/sw.js` + `public/zh-sg/consultant/sw.js`
+
+It also writes `public/sw-scan.js` (a self-unregistering tombstone) and legacy `contact-*.vcf` / `qr-*.svg` aliases for the default consultant. All are gitignored and overwritten on every build. Run `pnpm generate` after data changes.
+
+## Routing and i18n
+
+- `prefix_except_default`: English has no prefix; Chinese is `/zh-sg/...`. Locale codes are `en-sg` / `zh-sg`, ISO `en-SG` / `zh-SG`.
+- `trailingSlash: true` is enforced. Keep trailing slashes when building or comparing URLs (see `withTrailingSlash` in `LanguageSwitcher.vue`).
+- Legacy redirects exist twice: dynamic `routeRules` in `nuxt.config.ts` and static 301s in `netlify.toml`. Change both when the default consultant changes.
+- Absolute URLs use `process.dev ? 'http://localhost:8080/' : siteConfig.url`; follow that pattern.
+- `nitro.prerender.ignore` drops phantom `/zh-sg/zh-sg*` routes created by i18n; don't remove it.
+
+## UI / build quirks
+
+- Tailwind v4 is configured in `app/assets/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`. Custom utilities go in `@layer utilities` in that file.
+- Use `NuxtImg` with explicit `sizes`, `width`, `height`, and `format="webp"`.
+- Scan pages are `noindex, nofollow`, excluded from the sitemap, and are the only PWA. Service workers are scoped per locale (`/consultant/` and `/zh-sg/consultant/`); don't broaden their fetch handlers without understanding the caching implications.
+- SEO uses `@nuxtjs/seo` plus page-level `useSeoMeta` and JSON-LD. Scan pages keep the vCard URL as canonical.
+- Tests and Pinia are intentionally absent; don't introduce them.

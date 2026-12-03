@@ -1,0 +1,5 @@
+/* Loaded only from <noscript> in app/layouts/default.vue: hides the prerendered
+   loading overlay when JavaScript is disabled. */
+#page-loading-overlay {
+  display: none !important;
+}
