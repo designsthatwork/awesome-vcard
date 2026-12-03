@@ -28,7 +28,7 @@ pnpm lint:eslint    # eslint --fix
 pnpm type-check     # vue-tsc --build
 ```
 
-- Node 22.21.0 (`.nvmrc`); pnpm 10.20.0 is pinned and enforced by `.npmrc`. Use pnpm.
+- Node 22.21.0 (`.nvmrc`); pnpm 12.25.1 is pinned and enforced by `.npmrc` and `package.json`. Use pnpm.
 - There is no test suite and no pre-commit hook. Verify with lint, type-check, and `pnpm generate`.
 - `pnpm build` is an SSR build; the site actually deploys as static via `pnpm generate`.
 - `pnpm dev` serves HTTPS using `./localhost-key.pem` and `./localhost-cert.pem` (gitignored). Missing certs break startup — run `pnpm cert:generate` (requires `mkcert`).
