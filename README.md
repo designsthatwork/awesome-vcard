@@ -49,20 +49,16 @@ You do **not** need to know how to code. The AI assistant can make the edits for
 
 Node.js runs the website on your computer.
 
-### On Windows
+1. Open [nodejs.org/en/download](https://nodejs.org/en/download) in your browser.
+2. The page shows a big download button for your computer, plus a **LTS** tab. Choose **LTS** (the stable long-term version) and download the installer for your system:
+   - **Windows:** the **Windows Installer (.msi)** for 64-bit. If your PC is ARM-based (newer Surface, Snapdragon laptops), pick **ARM64** instead.
+   - **macOS:** the **macOS Installer (.pkg)**. It works on both Intel and Apple Silicon Macs.
+3. Run the downloaded file.
+   - **Windows:** click **Next** through the screens and keep **“Add to PATH”** ticked.
+   - **macOS:** click **Continue** and accept the defaults.
+4. Close and reopen Cursor when it finishes.
 
-1. Download the installer here:  
-   [node-v22.23.5-x64.msi](https://nodejs.org/dist/v22.23.5/node-v22.23.5-x64.msi)
-2. Run it and click **Next** until it finishes.
-3. Keep the **“Add to PATH”** option ticked.
-4. Close and reopen Cursor.
-
-### On macOS
-
-1. Download the installer here:  
-   [node-v22.23.5.pkg](https://nodejs.org/dist/v22.23.5/node-v22.23.5.pkg)
-2. Run it and accept the defaults.
-3. Close and reopen Cursor.
+This project was tested on **Node 22.23.5** (see `.nvmrc`). The current LTS on that page is newer and works fine. Avoid anything older than 22.22.3.
 
 ### Check it worked
 
@@ -77,7 +73,7 @@ Type this and press **Enter**:
 node -v
 ```
 
-You should see `v22.23.5` (or a similar `v22...` number). If you see “command not found”, close Cursor, open it again, and try once more.
+You should see a version number starting with `v22` or higher, for example `v24.23.0`. If you see “command not found”, close Cursor, open it again, and try once more.
 
 ---
 
@@ -161,29 +157,96 @@ Only the translated wording should differ between them. **Do not edit page or de
 
 ---
 
-## Step 6 — Publish to the web (no Git needed)
+## Step 6 — Publish to the web
 
-In the terminal, run:
+Pick one of these three paths:
 
-```bash
-pnpm package
-```
+### Path A — cPanel File Manager (shared hosting)
 
-This creates a zip file here:
+If your host uses cPanel:
 
-```
-deployment/20261203153045-awesome-vcard.zip
-```
+1. In Cursor, open the terminal and run:
 
-(The numbers are the date and time.)
+   ```bash
+   pnpm package
+   ```
 
-1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Drag the zip file onto the page.
-3. Netlify gives you a live URL such as `https://your-site-name.netlify.app`.
+2. This creates a zip file here:
 
-The site files are at the **root** of the zip, so `index.html` is at the top level. Upload the zip itself, not the `deployment` folder.
+   ```
+   deployment/20261203153045-awesome-vcard.zip
+   ```
 
-> `deployment/` contains only zip files. Older zips are kept; loose files are removed each time. The folder is ignored by Git and safe to delete.
+   (The numbers are the date and time.)
+
+3. Log in to your cPanel account (your host sends you a link like `https://yourdomain.com:2083`).
+4. Find and click **File Manager**.
+5. Navigate to the folder where your site goes live — usually `public_html`.
+6. Click **Upload**, then drop in the zip file.
+7. Once uploaded, click the zip file and choose **Extract** to unpack it.
+8. Make sure `index.html` sits at the top level of `public_html`.
+9. Visit your domain — your site is live.
+
+> Upload the zip itself, not the `deployment` folder.
+
+### Path B — Netlify Drop (fastest, no account setup needed)
+
+1. In Cursor, open the terminal and run:
+
+   ```bash
+   pnpm package
+   ```
+
+2. This creates a zip file:
+
+   ```
+   deployment/20261203153045-awesome-vcard.zip
+   ```
+
+3. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
+4. Drag the zip file onto the page.
+5. Netlify gives you a live URL such as `https://your-site-name.netlify.app`.
+
+### Path C — Netlify + GitHub (best for updates)
+
+This keeps your site up to date automatically every time you push changes to GitHub.
+
+1. **Create a Netlify account**
+   - Go to [netlify.com](https://www.netlify.com/).
+   - Click **Sign up** and create a free account.
+   - Confirm your email address.
+
+2. **Create a GitHub repository**
+   - Log in to [github.com](https://github.com/).
+   - Click the **+** menu → **New repository**.
+   - Give it a name such as `awesome-vcard`, set it to **Public**, and click **Create repository**.
+   - Copy the repository URL (ends in `.git`).
+
+3. **Push your local repo to GitHub**
+
+   In Cursor, open the terminal and run:
+
+   ```bash
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+   git push -u origin main
+   ```
+
+   Replace `YOUR-USERNAME/YOUR-REPO-NAME` with your actual GitHub name and repo name.
+
+4. **Connect Netlify to GitHub**
+   - Log in to [app.netlify.com](https://app.netlify.com/).
+   - Click **Add new site** → **Import an existing project**.
+   - Choose **GitHub** and log in to your GitHub account.
+   - Select your `awesome-vcard` repository.
+   - Leave the build settings as-is and click **Deploy site**.
+
+5. Netlify builds the site on every push to `main`. The live URL appears on your site dashboard, e.g. `https://your-site-name.netlify.app`.
+
+### Make your own domain live
+
+If you bought `yourdomainname.com`, add it in Netlify under **Site settings → Domain management → Add custom domain**. Netlify shows you the DNS records to copy into your domain registrar.
+
+---
 
 ### Before you print QR codes
 
