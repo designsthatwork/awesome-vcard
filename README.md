@@ -12,238 +12,223 @@ The site is static, which means it is fast, inexpensive to host, and safe: there
 
 ---
 
-## What you need before you start
+## What you need
 
-You only need a computer with internet access and **Visual Studio Code** (free) plus a terminal.
+You need:
 
-1. **Install Node.js 22.23.5** (see *Install Node.js and pnpm* below).
-2. **Install pnpm** (`pnpm install`).
-3. Open `i18n/en-SG.json` and `i18n/zh-SG.json` in VS Code.
+1. A computer (Windows or macOS) with internet access.
+2. **An AI editor** — we recommend **Cursor** (free to start). It is a code editor with an AI assistant built in.
+   - Alternative: **Visual Studio Code** + the **Cline** extension.
+3. **Node.js 22.23.5** (free).
 
-Everything else is done by running commands.
+You do **not** need to know how to code. The AI assistant can make the edits for you.
 
 ---
 
-## See it running first
+## Step 1 — Install the AI editor
 
-After installing, open a **new terminal window** and run:
+### On Windows
+
+1. Go to [cursor.com/download](https://cursor.com/download).
+2. Download the Windows installer and run it.
+3. Accept the defaults.
+4. Open Cursor.
+
+### On macOS
+
+1. Go to [cursor.com/download](https://cursor.com/download).
+2. Download the macOS installer and open it.
+3. Drag **Cursor** into your **Applications** folder.
+4. Open Cursor from Applications.
+
+> Prefer VS Code? Install [Visual Studio Code](https://code.visualstudio.com/download), then install the **Cline** extension from the Extensions panel. The steps below are the same.
+
+---
+
+## Step 2 — Install Node.js
+
+Node.js runs the website on your computer.
+
+### On Windows
+
+1. Download the installer here:  
+   [node-v22.23.5-x64.msi](https://nodejs.org/dist/v22.23.5/node-v22.23.5-x64.msi)
+2. Run it and click **Next** until it finishes.
+3. Keep the **“Add to PATH”** option ticked.
+4. Close and reopen Cursor.
+
+### On macOS
+
+1. Download the installer here:  
+   [node-v22.23.5.pkg](https://nodejs.org/dist/v22.23.5/node-v22.23.5.pkg)
+2. Run it and accept the defaults.
+3. Close and reopen Cursor.
+
+### Check it worked
+
+In Cursor, open the terminal:
+
+- **Windows:** press `` Ctrl + ` ``
+- **macOS:** press `` Cmd + ` ``
+
+Type this and press **Enter**:
 
 ```bash
-pnpm install
-pnpm dev             # then open http://localhost:8080
+node -v
 ```
 
-Press `Ctrl+C` in the terminal to stop the preview.
-
-> The preview runs over plain **HTTP**, so it needs no self-signed certificate. If you have an old bookmark pointing at `https://localhost:8080`, change it to `http://localhost:8080`. You do **not** need to run `pnpm cert:generate` or install `mkcert`.
+You should see `v22.23.5` (or a similar `v22...` number). If you see “command not found”, close Cursor, open it again, and try once more.
 
 ---
 
-## The two files you really need to edit
+## Step 3 — Open the project
+
+1. In Cursor, choose **File → Open Folder…** (Windows) or **File → Open…** (macOS).
+2. Select the folder you downloaded from GitHub (the one containing `package.json`).
+3. Open the terminal again if it is not already open.
+
+---
+
+## Step 4 — Let the AI set it up (easiest way)
+
+In Cursor, open the AI chat:
+
+- **Windows:** press `Ctrl + I`
+- **macOS:** press `Cmd + I`
+
+Paste this message and press **Enter**:
+
+> Install the project dependencies and start the preview server. Run `pnpm install`, then `pnpm dev`. If `pnpm` is missing, run `corepack enable` first. Open http://localhost:8080 when it is ready.
+
+The AI will run the commands for you. Wait until it says the server is ready, then open your browser at:
+
+```
+http://localhost:8080
+```
+
+> The preview uses plain **HTTP**. Do not use `https://localhost:8080`.
+
+To stop the preview, click inside the terminal and press `Ctrl + C`.
+
+---
+
+## Step 5 — Make it yours (with the AI)
+
+Open the file `i18n/en-SG.json` in Cursor. Then open the AI chat and ask, for example:
+
+> In `i18n/en-SG.json`, change the consultant “Ayden Lim” to my details: name …, title …, phone …, email …, and update the WhatsApp link.
+
+Then do the same for `i18n/zh-SG.json`:
+
+> In `i18n/zh-SG.json`, make the same changes in Chinese.
+
+Save both files (`Ctrl + S` / `Cmd + S`), then refresh `http://localhost:8080`.
+
+### Add another person
+
+Ask the AI:
+
+> Add a new consultant called “Jane Tan” to both `i18n/en-SG.json` and `i18n/zh-SG.json`, based on the existing “Betty Chew” block. Use order 4, photo `/images/jane-tan-corporate-shot.png`, and translate the Chinese copy.
+
+Put the photo in `public/images/jane-tan-corporate-shot.png` first.
+
+### Change colours or logo
+
+Ask the AI:
+
+> Change the site primary colour to #123f3a in both `i18n/en-SG.json` and `i18n/zh-SG.json`.
+
+For the logo, replace `public/images/your-business-logo.svg` with your own SVG file (keep the same filename).
+
+---
+
+## The two files that matter
 
 | File | What it controls |
 |---|---|
 | `i18n/en-SG.json` | Everything visitors see in English |
 | `i18n/zh-SG.json` | Everything visitors see in Chinese |
 
-Only the translated wording differs between them. **Do NOT edit any page or design files** to change names, phone numbers, emails, links, or button labels.
-
-### Change an existing person
-
-1. Open `i18n/en-SG.json`.
-2. Go to the **`consultants`** section, find the block (e.g. `"ayden-lim"`).
-3. Edit these fields:
-   - `info.name`, `info.title`
-   - `info.prefix` and `info.mobile` (e.g. `"+65"` and `"88015713"`)
-   - `info.email`, `info.web`, `info.vcardUrl`
-   - `content.executiveSummary`, `content.uspSummary`, `content.expertise`
-   - `meta.title`, `meta.description`
-   - each `ctas` entry: `id`, `title`, `url`, `target`, `ariaLabel`, `icon`, `download`
-4. Make the same changes in `i18n/zh-SG.json`.
-5. Preview the site, then rebuild.
-
-### Add a new person
-
-1. In **both** language files, copy an entire existing block.
-2. Paste it inside `"consultants"`, directly after the copied block.
-3. Rename the key to the new slug (lowercase letters, numbers, hyphens only, e.g. `"jane-tan"`).
-4. Fill in their details and translate the Chinese copy.
-5. Set `"order"` (lower number = appears earlier in the list).
-6. Put their photo in `public/images/<slug>-corporate-shot.png` and set `"photo"` to `/images/<slug>-corporate-shot.png`.
-7. Set `"background"` and `"scanBackground"` to images in `public/images/`, or use `""` to inherit the site-wide defaults.
-8. Rebuild the site.
-
-No page files or routing changes are needed — the site creates the pages and QR code automatically.
-
-### Remove a person
-
-Delete their whole block from **both** language files.
-- If they were the default (`"default": true`), give `"default": true` to someone else and update the 301 redirects in `netlify.toml`.
-
-### Move the main redirect (only one person)
-
-There must be **exactly one** `"default": true`. To move it, remove the flag from the old person, add it to the new person, and update the redirect targets in `netlify.toml`. If you're unsure, ask an AI assistant or developer.
-
-### Change site-wide look
-
-Edit the `"common"` section near the top of both files:
-
-| Setting | What it changes |
-|---|---|
-| `branding.name` | Business name used in page metadata |
-| `branding.logo` | Logo shown on the loading screen and QR page |
-| `branding.website` | Your main website |
-| `colors.primary` | Main brand colour (QR codes, app theme, page fallback) |
-| `colors.accents.base` | Accent base colour |
-| `colors.accents.soft` | Soft accent colour |
-| `colors.accents.icon` | Icon colour |
-| `colors.avatarBackground` | Background behind profile photos |
-| `colors.backgroundFallback` | Solid colour when no background image |
-| `backgrounds.listing` | Directory page background |
-| `backgrounds.consultant` | Default background for contact cards |
-| `backgrounds.scan` | Default background for QR pages |
-| `pwa.name`, `pwa.shortName` | Name shown when the QR page goes to a phone's home screen |
-| `pwa.icons` | Home-screen icons |
-| `seo.title`, `seo.description` | Default search title and description |
-
-Keep the same values in both files, except for text that genuinely needs translating. To use your own logo, replace `public/images/your-business-logo.svg` and/or `branding.logo` path in both files.
-
-### Change the buttons (CTAs)
-
-Each button is one entry in `consultants.<slug>.ctas`:
-
-```json
-{
-  "id": "whatsapp",
-  "title": "WhatsApp me",
-  "url": "https://wa.me/6588015713",
-  "target": "_blank",
-  "ariaLabel": "Contact me on WhatsApp",
-  "icon": "<svg ...></svg>"
-}
-```
-
-- `title` = visible text
-- `url`: `tel:` for phone, `mailto:` for email, `https://wa.me/...` for WhatsApp. The **Save Contact** button omits `url` — the site fills it in automatically.
-- `target`: usually `null` (same tab) or `"_blank"`.
-- `ariaLabel`: spoken label for screen readers.
-- `icon`: inline SVG, image path such as `"/images/icon.svg"`, or `""` for text-only.
-- `"download": true` makes the browser save the file instead of opening it. The Save Contact button uses this.
-
-The Save Contact button does **not** need a `url`. The site builds it from the person's slug and language:
-
-```
-/vcf/<slug>-en.vcf    (English)
-/vcf/<slug>-zh.vcf    (Chinese)
-```
-
-These files are created automatically on rebuild — never hand-edit them.
+Only the translated wording should differ between them. **Do not edit page or design files** for normal content changes.
 
 ### Important JSON rules
 
-- Straight double quotes, commas between items, **no trailing comma**.
-- Escape `@` as `{'@'}` and `|` as `{'|'}` inside strings (this is why emails look like `"name{'@'}yourdomainname.com"`).
-- Use `""` for empty string.
-- A missing comma or quote breaks the build.
-
-### Install Node.js and pnpm
-
-Node 22.23.5 (from `.nvmrc`). Newer versions work too, but 22.23.5 is tested. Don't install anything older than 22.22.3.
-
-#### Option A: Official installer
-1. Download the `.pkg` (macOS) or `.msi` (Windows) from [nodejs.org](https://nodejs.org/en/download).
-2. Run the installer, tick **"Add to PATH"** on Windows.
-3. Close/reopen Terminal.
-
-#### Option B: Homebrew (macOS)
-```bash
-brew install node@22
-brew link --overwrite --force node@22
-```
-
-#### Option C: nvm (exact version)
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-nvm install 22.23.5
-nvm use 22.23.5
-```
-On Windows, use [nvm-windows](https://github.com/coreybutler/nvm-windows).
-
-Check `which node` and `pnpm -v` in a fresh terminal. If not found, add the usual locations to `~/.zshrc` (Linux/macOS) or Environment Variables (Windows).
-
-#### Option D: Corepack (recommended)
-```bash
-corepack enable
-pnpm -v
-```
-If `pnpm` still isn't found, `npm install -g pnpm`.
+- Use straight double quotes, not curly quotes.
+- Put a comma between items, but **not** after the last item.
+- Write `@` as `{'@'}` and `|` as `{'|'}` inside text. This is why emails look like `"name{'@'}yourdomainname.com"`. Do not “fix” it.
+- Use `""` for an empty value.
+- A missing comma or quote is the usual reason the site will not build.
 
 ---
 
-## Preview the site
+## Step 6 — Publish to the web (no Git needed)
 
-After installing, run:
+In the terminal, run:
 
 ```bash
-pnpm install
-pnpm dev             # then open http://localhost:8080
+pnpm package
 ```
 
-Press `Ctrl+C` to stop. No certificate setup needed.
-
----
-
-## Publish
-
-### Option A: Deploy straight to Netlify (Git)
-
-Connect the repo to Netlify once. Every push rebuilds and publishes.
-
-### Option B: Publish without Git (zip)
-
-Run `pnpm package` — it builds the site and zips it:
+This creates a zip file here:
 
 ```
 deployment/20261203153045-awesome-vcard.zip
 ```
 
-Upload that zip to **Netlify Drop** or any static-host drop zone. The zip root contains `index.html` at the top level. `deployment/` holds zips only; older zips stay, loose files are wiped. `.gitignore` excludes `deployment`.
+(The numbers are the date and time.)
 
-Before publishing:
-- Replace `Our Business` and `yourdomainname.com`
-- Set one `"default": true`
-- Update logos/backgrounds
-- Update every consultant
-- Run `pnpm generate`
+1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
+2. Drag the zip file onto the page.
+3. Netlify gives you a live URL such as `https://your-site-name.netlify.app`.
+
+The site files are at the **root** of the zip, so `index.html` is at the top level. Upload the zip itself, not the `deployment` folder.
+
+> `deployment/` contains only zip files. Older zips are kept; loose files are removed each time. The folder is ignored by Git and safe to delete.
 
 ### Before you print QR codes
 
-Open a few contact cards and QR pages in the preview. Only then print or share QR codes.
+- Replace `Our Business` with your real business name.
+- Replace `yourdomainname.com` with your real domain in `nuxt.config.ts`, both `i18n` files, `modules/consultant-generator.ts`, and `lib/consultant-settings.ts`.
+- Replace the logo and background images.
+- Update every consultant's phone, email, and links in both languages.
+- Set exactly one `"default": true`.
+- Run `pnpm generate` and check for errors.
+- Open a few contact cards and QR pages in the preview.
+
+The QR codes contain the domain from the settings. If you change the domain later, rebuild and reprint affected QR codes.
 
 ---
 
-## Troubleshooting
+## If something looks wrong
 
-| Symptom | Likely fix |
+| Problem | What to do |
 |---|---|
-| Page shows "not found" | Block exists in both files, slug matches URL |
-| QR/Save Contact missing | Rerun `pnpm generate` |
-| Changes don't appear | Rebuild |
-| Won't build | Check JSON commas/quotes |
-| `pnpm dev` won't start | Run `pnpm install`, then `pnpm dev` |
-| Zip doesn't make | Run `pnpm install` first; PowerShell on Windows |
-| Buttons go to wrong place | Check `url` in `ctas` |
-| Old links point to old domain | Update domain placeholders, rebuild |
+| A person's page shows “not found” | Check their block exists in **both** language files and the slug matches the URL |
+| QR code or Save Contact link is missing | Run `pnpm generate` |
+| Changes do not appear | Rebuild and refresh; if using Netlify, check the deploy finished |
+| The site will not build | Look for a missing comma, quote, or bracket in the JSON you edited |
+| `pnpm dev` will not start | Run `pnpm install` first. If `node` or `pnpm` is not found, redo Step 2 |
+| `pnpm package` does not create a zip | Run `pnpm install` first. On Windows, PowerShell 5 or newer is required |
+| Buttons go to the wrong place | Check `url` in the `ctas` block in both language files |
+| Old links point to the previous domain | Update the domain placeholders, rebuild, and reprint affected QR codes |
 
-**Never edit generated files** — they're rebuilt each time.
+**Do not edit generated files.** These are recreated on every build:
+
+```
+public/vcf/
+public/images/qr/
+public/consultants.json
+public/manifest-scan-*.webmanifest
+public/consultant/sw.js
+public/zh-sg/consultant/sw.js
+public/sw-scan.js
+```
 
 ---
 
 ## For AI assistants and developers
 
-- `AGENTS.md` has the technical notes, architecture, gotchas.
-- Project stack: Nuxt 4, Vue 3, TypeScript, Tailwind CSS v4, `@nuxtjs/i18n`.
-- Content lives entirely in the two `i18n` JSON files.
-- No test suite; verify with `pnpm lint`, `pnpm type-check`, `pnpm generate`.
-
-Enjoy building your business card website! 🎉
+- `AGENTS.md` contains the technical guidance, commands, architecture notes, and gotchas.
+- The project uses Nuxt 4, Vue 3, TypeScript, Tailwind CSS v4, and `@nuxtjs/i18n`.
+- Content is data-driven from the two `i18n` JSON files.
+- There is no test suite. Verify with `pnpm lint`, `pnpm type-check`, and `pnpm generate`.
