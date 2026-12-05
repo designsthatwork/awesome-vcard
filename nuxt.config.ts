@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import { getCommonSettingsSync, getDefaultConsultantSlug } from "./lib/consultants";
+import { SITE_URL } from "./lib/site-url";
 
 const rawBaseUrl = process.env.BASE_URL;
 const appBaseUrl = rawBaseUrl && /^https?:\/\//i.test(rawBaseUrl)
@@ -18,7 +19,7 @@ const defaultScanBaseZh = `${defaultConsultantBaseZh}scan/`;
 export default defineNuxtConfig({
   site: {
     name: commonSettings.branding.name,
-    url: 'https://vcard.yourdomainname.com/',
+    url: SITE_URL,
     trailingSlash: true,
   },
   linkChecker: {
@@ -135,7 +136,7 @@ export default defineNuxtConfig({
       }
     ],
     defaultLocale: 'en-sg',
-    baseUrl: 'https://vcard.yourdomainname.com/',
+    baseUrl: SITE_URL,
     langDir: './',
     strategy: 'prefix_except_default',
     compilation: {

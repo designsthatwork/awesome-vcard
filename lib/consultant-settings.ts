@@ -5,6 +5,7 @@
  * Kept free of Node imports so the app (client and server bundle) can import
  * this module. Build-time content loading lives in `lib/consultants.ts`.
  */
+import { SITE_URL } from "./site-url";
 
 /**
  * Locale code → suffix used in generated file names (vCard, QR code and
@@ -77,7 +78,7 @@ export const DEFAULT_COMMON: ConsultantCommon = {
   branding: {
     logo: '/images/your-business-logo.svg',
     name: 'Our Business',
-    website: 'https://yourdomainname.com/',
+    website: SITE_URL,
   },
   colors: {
     primary: '#123f3a',

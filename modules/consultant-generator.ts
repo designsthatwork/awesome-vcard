@@ -15,8 +15,9 @@ import {
   type ConsultantLocale,
 } from '../lib/consultants'
 import { resolveCommonSettings, type ConsultantCommon } from '../lib/consultant-settings'
+import { SITE_URL } from '../lib/site-url'
 
-const FALLBACK_BASE_URL = 'https://vcard.yourdomainname.com/'
+const FALLBACK_BASE_URL = SITE_URL
 
 export default defineNuxtModule({
   meta: {
