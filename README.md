@@ -17,31 +17,59 @@ The site is static, which means it is fast, inexpensive to host, and safe: there
 You need:
 
 1. A computer (Windows or macOS) with internet access.
-2. **An AI editor** — we recommend **Cursor** (free to start). It is a code editor with an AI assistant built in.
-   - Alternative: **Visual Studio Code** + the **Cline** extension.
+2. **OpenCode** — a free, open-source AI coding agent. It can read your project, make edits, and run commands for you. There is a desktop app and a terminal version.
 3. **Node.js 22.23.5** (free).
 
-You do **not** need to know how to code. The AI assistant can make the edits for you.
+You do **not** need to know how to code. OpenCode can make the edits for you.
 
 ---
 
-## Step 1 — Install the AI editor
+## Step 1 — Install OpenCode
+
+OpenCode is the AI assistant you will use for every step below. The **desktop app** is the easiest option.
 
 ### On Windows
 
-1. Go to [cursor.com/download](https://cursor.com/download).
-2. Download the Windows installer and run it.
-3. Accept the defaults.
-4. Open Cursor.
+1. Go to [opencode.ai/desktop](https://opencode.ai/desktop).
+2. Download **Windows (x64)** for most PCs, or **Windows (ARM64)** for newer Surface or Snapdragon laptops.
+3. Run the downloaded `.exe` and accept the defaults.
+4. Open **OpenCode** from the Start menu.
 
 ### On macOS
 
-1. Go to [cursor.com/download](https://cursor.com/download).
-2. Download the macOS installer and open it.
-3. Drag **Cursor** into your **Applications** folder.
-4. Open Cursor from Applications.
+1. Go to [opencode.ai/desktop](https://opencode.ai/desktop).
+2. Download the version for your Mac:
+   - **Apple Silicon** for M1/M2/M3/M4 Macs (check **Apple menu → About This Mac → Chip**).
+   - **Intel** for older Intel Macs.
+3. Open the `.dmg` and drag **OpenCode** into your **Applications** folder.
+4. Open OpenCode from Applications.
 
-> Prefer VS Code? Install [Visual Studio Code](https://code.visualstudio.com/download), then install the **Cline** extension from the Extensions panel. The steps below are the same.
+> **No account needed.** OpenCode includes free models. You can also connect ChatGPT Plus/Pro, GitHub Copilot, or another provider later in **Settings → Models**.
+
+### First launch — choose a free model and Build mode
+
+1. **Choose a free model.**
+   - **Desktop app:** click the model name at the bottom of the chat box, open the **Free** section, and pick a model.
+   - **Terminal:** press `Ctrl+X`, then `M` (or type `/models`), and pick a model from the free list.
+
+   You can change the model at any time.
+
+2. **Make sure Build mode is selected.** OpenCode has two main modes:
+   - **Build** — can edit files and run commands. This is what you want.
+   - **Plan** — read-only; it explores and suggests changes but does not make them.
+
+   OpenCode starts in **Build** mode by default. To check or switch:
+   - **Desktop app:** in the chat box, open the mode/agent selector and choose **Build** (you can also use the Command Palette).
+   - **Terminal:** press **Tab** until the status bar shows **Build**.
+
+### Prefer the terminal?
+
+You can also install the command-line version:
+
+- **macOS:** open Terminal and run `curl -fsSL https://opencode.ai/v2/install | bash` (or `brew install anomalyco/tap/opencode-v2`).
+- **Windows:** after Step 2 installs Node.js, open PowerShell and run `npm install -g @opencode/cli`.
+
+Then start it from inside your project folder with `opencode`.
 
 ---
 
@@ -56,16 +84,16 @@ Node.js runs the website on your computer.
 3. Run the downloaded file.
    - **Windows:** click **Next** through the screens and keep **“Add to PATH”** ticked.
    - **macOS:** click **Continue** and accept the defaults.
-4. Close and reopen Cursor when it finishes.
+4. Close and reopen your terminal (and OpenCode Desktop, if it is open) when it finishes.
 
 This project was tested on **Node 22.23.5** (see `.nvmrc`). The current LTS on that page is newer and works fine. Avoid anything older than 22.22.3.
 
 ### Check it worked
 
-In Cursor, open the terminal:
+Open a terminal:
 
-- **Windows:** press `` Ctrl + ` ``
-- **macOS:** press `` Cmd + ` ``
+- **Windows:** open **Windows Terminal** or **PowerShell** from the Start menu.
+- **macOS:** open **Terminal** from Applications → Utilities (or search with Spotlight).
 
 Type this and press **Enter**:
 
@@ -73,30 +101,46 @@ Type this and press **Enter**:
 node -v
 ```
 
-You should see a version number starting with `v22` or higher, for example `v24.23.0`. If you see “command not found”, close Cursor, open it again, and try once more.
+You should see a version number starting with `v22` or higher, for example `v24.23.0`. If you see “command not found”, close the terminal, open it again, and try once more.
 
 ---
 
 ## Step 3 — Open the project
 
-1. In Cursor, choose **File → Open Folder…** (Windows) or **File → Open…** (macOS).
-2. Select the folder you downloaded from GitHub (the one containing `package.json`).
-3. Open the terminal again if it is not already open.
+### With the desktop app
+
+1. Open **OpenCode**.
+2. Choose **Open project** (or **Open folder**).
+3. Select the folder you downloaded from GitHub. It is the one containing `package.json`.
+
+> You can also drag the project folder onto the OpenCode window, or use the **Open project** command in the Command Palette.
+
+### With the terminal version
+
+1. Open a terminal.
+2. Go to the project folder, for example:
+
+   ```bash
+   cd ~/Downloads/awesome-vcard
+   ```
+
+3. Start OpenCode:
+
+   ```bash
+   opencode
+   ```
 
 ---
 
-## Step 4 — Let the AI set it up (easiest way)
+## Step 4 — Let OpenCode set it up (easiest way)
 
-In Cursor, open the AI chat:
-
-- **Windows:** press `Ctrl + I`
-- **macOS:** press `Cmd + I`
-
-Paste this message and press **Enter**:
+In the OpenCode chat box, paste this message and press **Enter**:
 
 > Install the project dependencies and start the preview server. Run `pnpm install`, then `pnpm dev`. If `pnpm` is missing, run `corepack enable` first. Open http://localhost:8080 when it is ready.
 
-The AI will run the commands for you. Wait until it says the server is ready, then open your browser at:
+OpenCode will ask for permission before it runs commands. Click **Allow** (or **Allow always**) so it can continue.
+
+Wait until it says the server is ready, then open your browser at:
 
 ```
 http://localhost:8080
@@ -104,13 +148,13 @@ http://localhost:8080
 
 > The preview uses plain **HTTP**. Do not use `https://localhost:8080`.
 
-To stop the preview, click inside the terminal and press `Ctrl + C`.
+To stop the preview, click **Stop** in OpenCode, or click inside the built-in terminal and press `Ctrl + C`.
 
 ---
 
-## Step 5 — Make it yours (with the AI)
+## Step 5 — Make it yours (with OpenCode)
 
-Open the file `i18n/en-SG.json` in Cursor. Then open the AI chat and ask, for example:
+Open the file `i18n/en-SG.json` in OpenCode's editor (or just ask OpenCode to make the change). Then ask in the chat, for example:
 
 > In `i18n/en-SG.json`, change the consultant “Ayden Lim” to my details: name …, title …, phone …, email …, and update the WhatsApp link.
 
@@ -118,11 +162,11 @@ Then do the same for `i18n/zh-SG.json`:
 
 > In `i18n/zh-SG.json`, make the same changes in Chinese.
 
-Save both files (`Ctrl + S` / `Cmd + S`), then refresh `http://localhost:8080`.
+OpenCode saves the files as it edits them. Refresh `http://localhost:8080` to see the changes.
 
 ### Add another person
 
-Ask the AI:
+Ask OpenCode:
 
 > Add a new consultant called “Jane Tan” to both `i18n/en-SG.json` and `i18n/zh-SG.json`, based on the existing “Betty Chew” block. Use order 4, photo `/images/jane-tan-corporate-shot.png`, and translate the Chinese copy.
 
@@ -130,7 +174,7 @@ Put the photo in `public/images/jane-tan-corporate-shot.png` first.
 
 ### Change colours or logo
 
-Ask the AI:
+Ask OpenCode:
 
 > Change the site primary colour to #123f3a in both `i18n/en-SG.json` and `i18n/zh-SG.json`.
 
@@ -165,7 +209,7 @@ Pick one of these three paths:
 
 If your host uses cPanel:
 
-1. In Cursor, open the terminal and run:
+1. Ask OpenCode to run (or run it in a terminal):
 
    ```bash
    pnpm package
@@ -191,7 +235,7 @@ If your host uses cPanel:
 
 ### Path B — Netlify Drop (fastest, no account setup needed)
 
-1. In Cursor, open the terminal and run:
+1. Ask OpenCode to run (or run it in a terminal):
 
    ```bash
    pnpm package
@@ -224,7 +268,7 @@ This keeps your site up to date automatically every time you push changes to Git
 
 3. **Push your local repo to GitHub**
 
-   In Cursor, open the terminal and run:
+   Ask OpenCode to run (or run it in a terminal):
 
    ```bash
    git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
@@ -251,7 +295,7 @@ If you bought `yourdomainname.com`, add it in Netlify under **Site settings → 
 ### Before you print QR codes
 
 - Replace `Our Business` with your real business name.
-- Replace `yourdomainname.com` with your real domain in `nuxt.config.ts`, both `i18n` files, `modules/consultant-generator.ts`, and `lib/consultant-settings.ts`.
+- Replace `yourdomainname.com` with your real domain in `lib/site-url.ts` (the one place that controls the site URL).
 - Replace the logo and background images.
 - Update every consultant's phone, email, and links in both languages.
 - Set exactly one `"default": true`.
