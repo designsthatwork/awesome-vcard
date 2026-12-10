@@ -367,3 +367,11 @@ public/sw-scan.js
 - The project uses Nuxt 4, Vue 3, TypeScript, Tailwind CSS v4, and `@nuxtjs/i18n`.
 - Content is data-driven from the two `i18n` JSON files.
 - There is no test suite. Verify with `pnpm lint`, `pnpm type-check`, and `pnpm generate`.
+
+---
+
+## Support this project
+
+This template is free and open source. If it saved you a few hours of setup, you can buy me a coffee — it helps keep the documentation and demo content up to date.
+
+<a href="https://ko-fi.com/designsthatwork"><img src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy me a coffee at ko-fi.com" height="36"></a>
