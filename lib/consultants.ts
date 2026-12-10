@@ -205,7 +205,7 @@ export function consultantPath(
   return suffix ? `${base}${suffix.replace(/^\//, '')}` : base
 }
 
-/** Build the consultant directory path for a locale, e.g. /zh-sg/consultant/ */
+/** Build the consultant directory path for a locale, e.g. `/` or `/zh-sg/`. */
 export function consultantDirectoryPath(locale: ConsultantLocale): string {
-  return `/${locale.prefix}consultant/`
+  return `/${locale.prefix}`
 }

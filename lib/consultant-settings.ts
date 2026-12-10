@@ -40,7 +40,7 @@ export interface ConsultantCommon {
     backgroundFallback: string
   }
   backgrounds: {
-    /** `/consultant/` directory. Empty string = use the fallback colour. */
+    /** Site root (`/`) directory background. Empty string = use the fallback colour. */
     listing: string
     /** Default consultant vCard background. Empty string = fallback colour. */
     consultant: string

@@ -27,9 +27,6 @@ export default defineNuxtConfig({
   },
   sitemap: {
     exclude: [
-      '/',
-      '/zh-sg',
-      '/zh-sg/',
       '/scan',
       '/scan/',
       '/zh-sg/scan',
@@ -184,15 +181,17 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2024-12-05',
 
-  // SEO optimizations
-  // Legacy routes redirect to the default consultant. The matching Netlify
-  // 301s in netlify.toml make sure the redirect is a real HTTP redirect.
+  // The consultant directory lives at the site root (`/` and `/zh-sg/`). The
+  // old `/consultant/` directory URLs redirect there. Legacy `/scan` URLs
+  // redirect to the default consultant's scan page. The matching Netlify 301s
+  // in netlify.toml make sure the redirects are real HTTP redirects.
   routeRules: {
-    '/': { redirect: { to: `${defaultConsultantBase}`, statusCode: 301 } },
+    '/consultant': { redirect: { to: '/', statusCode: 301 } },
+    '/consultant/': { redirect: { to: '/', statusCode: 301 } },
+    '/zh-sg/consultant': { redirect: { to: '/zh-sg/', statusCode: 301 } },
+    '/zh-sg/consultant/': { redirect: { to: '/zh-sg/', statusCode: 301 } },
     '/scan': { redirect: { to: `${defaultScanBase}`, statusCode: 301 } },
     '/scan/': { redirect: { to: `${defaultScanBase}`, statusCode: 301 } },
-    '/zh-sg': { redirect: { to: `${defaultConsultantBaseZh}`, statusCode: 301 } },
-    '/zh-sg/': { redirect: { to: `${defaultConsultantBaseZh}`, statusCode: 301 } },
     '/zh-sg/scan': { redirect: { to: `${defaultScanBaseZh}`, statusCode: 301 } },
     '/zh-sg/scan/': { redirect: { to: `${defaultScanBaseZh}`, statusCode: 301 } },
     '/consultant/**': { prerender: true },

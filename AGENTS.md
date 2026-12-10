@@ -7,8 +7,8 @@ This is a **fork of a personal project prepared for non-developers**. Assume the
 ## What the site is
 
 - Nuxt 4 (Vue 3 + TypeScript + Tailwind v4) static bilingual vCard microsite. Brand and domain are placeholders (`Our Business`, `yourdomainname.com`); the project deploys to Netlify at `https://vcard.yourdomainname.com/`.
-- Per locale: `/consultant/` directory, `/consultant/<slug>/` vCard, `/consultant/<slug>/scan/` QR + installable PWA page. Chinese is prefixed with `/zh-sg/`.
-- Legacy `/` and `/scan` 301-redirect to the consultant marked `default: true`.
+- Per locale: `/` directory, `/consultant/<slug>/` vCard, `/consultant/<slug>/scan/` QR + installable PWA page. Chinese is prefixed with `/zh-sg/`.
+- Legacy `/scan` URLs 301-redirect to the scan page of the consultant marked `default: true`. The old `/consultant/` directory URLs 301-redirect to `/`.
 
 ## Source of truth
 
@@ -47,7 +47,7 @@ pnpm type-check     # vue-tsc --build
 - Preserve vue-i18n escaping: write `@` as `{'@'}` and `|` as `{'|'}` inside JSON strings (emails, page titles). The vCard generator strips `{'@'}` from emails.
 - CTAs are data-driven under `ctas`: `id`, `title`, `url`, `target`, `ariaLabel`, optional `icon`, optional `download`. `icon` may be inline SVG (starts with `<`), an image path/URL, or empty for a text-only button. The save-contact CTA omits `url`; the page derives it at runtime from the slug and locale as `/vcf/<slug>-<en|zh>.vcf`.
 - Adding a consultant: copy a block in both JSON files, set `order`, put images under `public/images/` (paths are relative to `/public`), then run `pnpm generate`. No page or route files are needed.
-- To move the legacy URLs, set `default: true` on exactly one consultant **and** update the static 301 targets in `netlify.toml`. Nuxt `routeRules` follow the flag; the Netlify redirects are hard-coded.
+- To move the legacy `/scan` URLs, set `default: true` on exactly one consultant **and** update the static 301 targets in `netlify.toml`. Nuxt `routeRules` follow the flag; the Netlify redirects are hard-coded.
 - Per-consultant `background` / `scanBackground` override `common.backgrounds`; an empty string inherits the common value.
 
 ## First-run check and next prompt
@@ -85,7 +85,7 @@ It also writes `public/sw-scan.js` (a self-unregistering tombstone) and legacy `
 
 - `prefix_except_default`: English has no prefix; Chinese is `/zh-sg/...`. Locale codes are `en-sg` / `zh-sg`, ISO `en-SG` / `zh-SG`.
 - `trailingSlash: true` is enforced. Keep trailing slashes when building or comparing URLs (see `withTrailingSlash` in `LanguageSwitcher.vue`).
-- Legacy redirects exist twice: dynamic `routeRules` in `nuxt.config.ts` and static 301s in `netlify.toml`. Change both when the default consultant changes.
+- Legacy redirects exist twice: dynamic `routeRules` in `nuxt.config.ts` and static 301s in `netlify.toml`. Change both when the default consultant changes or when the directory moves (the directory is `/` and `/zh-sg/`; `/consultant/` redirects there).
 - Absolute URLs use `process.dev ? 'http://localhost:8080/' : siteConfig.url`; follow that pattern.
 - `nitro.prerender.ignore` drops phantom `/zh-sg/zh-sg*` routes created by i18n; don't remove it.
 

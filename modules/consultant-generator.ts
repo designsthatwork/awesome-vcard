@@ -26,7 +26,7 @@ export default defineNuxtModule({
   },
   setup(_options: unknown, nuxt: Nuxt) {
     // Every consultant gets a vCard page and a scan page in every locale, plus
-    // one consultant directory per locale at /consultant/.
+    // one consultant directory per locale at the site root (`/`, `/zh-sg/`).
     nuxt.hook('prerender:routes', async (ctx) => {
       const consultants = await loadConsultants(nuxt.options.rootDir)
 

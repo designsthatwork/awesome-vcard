@@ -4,7 +4,7 @@ A ready-to-use, bilingual (English / 简体中文) digital business card website
 
 - **A contact card page** — photo, name, title, a short introduction, and buttons for WhatsApp, phone, email, saving the contact, and your main website.
 - **A QR code page** — a QR code that opens their contact card. Visitors can also add the QR page to their phone's home screen like an app.
-- **A team directory** — one page listing everyone, in the order you choose.
+- **A team directory** — the home page lists everyone, in the order you choose.
 
 The site is static, which means it is fast, inexpensive to host, and safe: there is no database and no login area to maintain.
 

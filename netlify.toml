@@ -8,9 +8,30 @@
 # Legacy routes: real 301s so existing printed QR codes and bookmarks keep
 # working. `force = true` is required because the prerenderer also writes
 # redirect HTML for these paths.
+#
+# The consultant directory now lives at the site root (`/`, `/zh-sg/`); the old
+# `/consultant/` directory URLs redirect there.
 [[redirects]]
-    from = "/"
-    to = "/consultant/ayden-lim/"
+    from = "/consultant"
+    to = "/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/consultant/"
+    to = "/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/zh-sg/consultant"
+    to = "/zh-sg/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/zh-sg/consultant/"
+    to = "/zh-sg/"
     status = 301
     force = true
 
@@ -23,18 +44,6 @@
 [[redirects]]
     from = "/scan/"
     to = "/consultant/ayden-lim/scan/"
-    status = 301
-    force = true
-
-[[redirects]]
-    from = "/zh-sg"
-    to = "/zh-sg/consultant/ayden-lim/"
-    status = 301
-    force = true
-
-[[redirects]]
-    from = "/zh-sg/"
-    to = "/zh-sg/consultant/ayden-lim/"
     status = 301
     force = true
 
