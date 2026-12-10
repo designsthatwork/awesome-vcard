@@ -122,7 +122,13 @@ In the OpenCode chat box, paste this message and press **Enter**:
 > - Once Node.js is ready, run `corepack enable`, then `pnpm install`, then `pnpm dev`.
 > - If `pnpm` is still not found after `corepack enable`, use `corepack pnpm install` and `corepack pnpm dev` instead.
 >
-> Tell me when http://localhost:8080 is ready, and explain any error in plain language.
+> When the server starts, tell me in plain language:
+>
+> - the exact address it printed (normally http://localhost:8080);
+> - that this is a **private preview on my own computer** — it is not a live website, the address will not work on my phone or for anyone else, and it only runs while the preview is open;
+> - how to stop it when I am finished.
+>
+> Explain any error in plain language.
 
 OpenCode will ask for permission before it runs commands. Click **Allow** (or **Allow always**) so it can continue.
 
@@ -145,23 +151,27 @@ The project is pinned to **Node 22.23.5** (see `.nvmrc`), which is what Netlify 
 
 ### When the server is ready
 
-Open your browser at:
+The preview does not open a browser by itself — OpenCode prints an address and you click it. Open this in your browser:
 
 ```
 http://localhost:8080
 ```
 
 > The preview uses plain **HTTP**. Do not use `https://localhost:8080`.
+>
+> **This is your private preview.** It lives only on this computer, only while the preview is running. The address will not open on your phone or for anyone else — the site is not on the internet yet. Publishing is Step 5.
+>
+> If OpenCode reports a different address, such as `http://localhost:8081`, use that one. It means something else on your computer was already using 8080.
 
 To stop the preview, click **Stop** in OpenCode, or click inside the built-in terminal and press `Ctrl + C`.
 
-When you come back later, open the project and ask OpenCode: **“Run `pnpm dev` and tell me when the preview is ready.”**
+When you come back later, open the project and ask OpenCode: **“Run `pnpm dev` and tell me the preview address.”**
 
 ### First run check
 
 Once the preview loads, ask OpenCode to sanity-check the setup:
 
-> Run the first-run check described in AGENTS.md. Keep it quick — confirm Node.js and pnpm are available and the preview at http://localhost:8080 loads. Report the results in plain language, then give me the next prompt to add my first consultant profile.
+> Run the first-run check described in AGENTS.md. Keep it quick — confirm Node.js and pnpm are available and the preview loads. Report the results in plain language, then give me the next prompt to add my first consultant profile.
 
 This reads `AGENTS.md`, verifies the essentials, and hands you a ready-to-paste prompt that asks whether you want to **add a new consultant** or **replace the three demo consultants**, then collects both the English and Chinese details.
 

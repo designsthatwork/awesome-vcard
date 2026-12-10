@@ -58,8 +58,8 @@ When the user asks for the first-run check (or has just finished setup), do a **
 
 1. Read this file and follow it.
 2. Confirm the toolchain. `node -v` must print `v` followed by an **even** major number of at least 22 (`v22.…`, `v24.…`, `v26.…`): even majors are the LTS line; odd ones (23, 25) are short-lived “Current” builds and should be replaced with the LTS installer from <https://nodejs.org/en/download>. Then confirm `pnpm -v` (or `corepack pnpm -v`) reports 12.25.1 — it is pinned by `packageManager`, so do not install a different version. A “newer pnpm available” notice is expected; ignore it.
-3. Confirm the preview responds at `http://localhost:8080`. If it is not running, start it with `pnpm dev` and wait until it is ready.
-4. Report the results in plain language. Explain any problem and its fix; do not refactor or add dependencies.
+3. Confirm the preview responds at `http://localhost:8080` (if `pnpm dev` printed a different port, such as 8081, use that). If it is not running, start it with `pnpm dev` and wait until it is ready.
+4. Report the results in plain language, saying clearly that the preview is local to this computer only, is not a public website, and how to stop it. Explain any problem and its fix; do not refactor or add dependencies.
 
 Then generate the **next prompt**:
 
