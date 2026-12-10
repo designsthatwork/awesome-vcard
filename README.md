@@ -98,6 +98,18 @@ Then start it from inside your project folder with `opencode`.
    opencode
    ```
 
+### Files that start with a dot
+
+A few files in the project begin with a dot, for example `.nvmrc`, `.npmrc` and `public/.htaccess`. Your operating system hides these by default.
+
+| Where | How to show them |
+|---|---|
+| **macOS Finder** | Press `Command + Shift + .` (full stop). Press it again to hide them. |
+| **Windows File Explorer** | Dot files normally appear. If they do not, open **View → Show → Hidden items**. |
+| **cPanel File Manager** | Click **Settings** (top right) and tick **Show Hidden Files**. |
+
+You do not need to edit these files. `public/.htaccess` only exists so Apache/cPanel hosts turn the old `/consultant/` addresses into proper redirects.
+
 ---
 
 ## Step 3 — Set it up with one prompt
@@ -233,6 +245,8 @@ If your host uses cPanel:
 9. Visit your domain — your site is live.
 
 > Upload the zip itself, not the `deployment` folder.
+
+> The zip contains a hidden `.htaccess` file (see [Files that start with a dot](#files-that-start-with-a-dot)). Use **Extract** so it comes along: it turns the old `/consultant/` addresses into real redirects on Apache/cPanel hosts. Copying files one by one usually skips it.
 
 ### Path B — Netlify Drop (fastest, no account setup needed)
 

@@ -39,6 +39,8 @@ pnpm type-check     # vue-tsc --build
 - `lib/consultant-settings.ts` is client-safe (no Node imports) and holds `common` types/defaults; `lib/consultants.ts` is build-time/Node-only (`fs`) and is imported by `nuxt.config.ts` and `modules/consultant-generator.ts`. Don't import Node APIs into app code.
 - `app/composables/useConsultant.ts` resolves the slug against the current locale's messages and 404s unknown slugs.
 - `app/middleware/consultant-background.ts` sets the dynamic background in `route.meta`; `definePageMeta` cannot do this.
+- `app/pages/index.vue` is the consultant directory (`/` and `/zh-sg/`). Contact cards live at `app/pages/consultant/[slug]/index.vue` and their QR/PWA pages at `[slug]/scan.vue`.
+- `public/.htaccess` holds the Apache/cPanel 301s for the old `/consultant/` directory URLs. Nuxt copies dotfiles out of `public/` into the build, `pnpm package` fails if it is missing, and Netlify ignores it (netlify.toml is used there).
 
 ## Editing content (the usual task)
 
@@ -85,7 +87,7 @@ It also writes `public/sw-scan.js` (a self-unregistering tombstone) and legacy `
 
 - `prefix_except_default`: English has no prefix; Chinese is `/zh-sg/...`. Locale codes are `en-sg` / `zh-sg`, ISO `en-SG` / `zh-SG`.
 - `trailingSlash: true` is enforced. Keep trailing slashes when building or comparing URLs (see `withTrailingSlash` in `LanguageSwitcher.vue`).
-- Legacy redirects exist twice: dynamic `routeRules` in `nuxt.config.ts` and static 301s in `netlify.toml`. Change both when the default consultant changes or when the directory moves (the directory is `/` and `/zh-sg/`; `/consultant/` redirects there).
+- Legacy redirects exist three times: dynamic `routeRules` in `nuxt.config.ts`, static 301s in `netlify.toml`, and Apache rules in `public/.htaccess`. Change all three when the default consultant or the directory URL changes (the directory is `/` and `/zh-sg/`; `/consultant/` redirects there).
 - Absolute URLs use `process.dev ? 'http://localhost:8080/' : siteConfig.url`; follow that pattern.
 - `nitro.prerender.ignore` drops phantom `/zh-sg/zh-sg*` routes created by i18n; don't remove it.
 

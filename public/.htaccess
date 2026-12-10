@@ -1,0 +1,17 @@
+# Apache / cPanel redirects for the legacy consultant directory URLs.
+#
+# The consultant listing lives at the site root (`/` and `/zh-sg/`). These rules
+# turn the old `/consultant/` URLs into real 301s on Apache-style hosts, which
+# is what the cPanel File Manager upload path uses. Netlify ignores this file
+# and applies the matching rules in netlify.toml instead.
+#
+# Two details matter:
+#
+# 1. `RedirectMatch` (not `Redirect`) is used on purpose. `Redirect` matches by
+#    path prefix, so `Redirect 301 /consultant/ /` would also rewrite
+#    `/consultant/<slug>/` and break every contact card. The `$` anchor keeps
+#    the match to the exact directory URL, with or without the trailing slash.
+# 2. In .htaccess files Apache may match the path with or without the leading
+#    slash, depending on context, so it is optional here (`^/?`).
+RedirectMatch 301 ^/?consultant/?$ /
+RedirectMatch 301 ^/?zh-sg/consultant/?$ /zh-sg/

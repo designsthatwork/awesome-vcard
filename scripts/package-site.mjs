@@ -26,6 +26,15 @@ if (!existsSync(join(sourceDir, 'index.html'))) {
   process.exit(1)
 }
 
+// `public/.htaccess` carries the Apache/cPanel 301s for the old `/consultant/`
+// URLs. Nuxt copies dotfiles out of `public/`, so if that ever stops happening
+// the redirects would vanish silently; fail loudly instead.
+if (!existsSync(join(sourceDir, '.htaccess'))) {
+  console.error('No .htaccess found in .output/public.')
+  console.error('public/.htaccess holds the Apache/cPanel redirects. Restore it, then run `pnpm generate` again.')
+  process.exit(1)
+}
+
 mkdirSync(outputDir, { recursive: true })
 
 // Strip OS metadata so it does not end up in the upload.
