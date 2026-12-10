@@ -18,7 +18,7 @@ You need:
 
 1. A computer (Windows or macOS) with internet access.
 2. **OpenCode** — a free, open-source AI coding agent. It can read your project, make edits, and run commands for you.
-3. **Node.js** — the setup step below checks for it and helps you install it if it is missing.
+3. **Node.js (LTS)** — the setup step below checks for it and helps you install it if it is missing. Pick the build marked **LTS**, which always has an even version number (22, 24, 26…).
 
 You do **not** need to know how to code. OpenCode can make the edits for you.
 
@@ -116,15 +116,17 @@ You do not need to edit these files. `public/.htaccess` only exists so Apache/cP
 
 In the OpenCode chat box, paste this message and press **Enter**:
 
-> Check whether Node.js 22 or newer is installed (`node -v`).
+> Check whether the **LTS** version of Node.js is installed. In `node -v`, the first number must be **even** and at least 22 — for example `v22.`, `v24.` or `v26.`.
 >
-> - If Node.js is missing or too old, stop and tell me exactly what to download and install for my operating system, then wait for me to confirm.
+> - If Node.js is missing, older than 22, or an odd number (23 or 25 are short-lived “Current” builds, not LTS), stop and tell me exactly which **LTS** installer to download from nodejs.org for my operating system, then wait for me to confirm.
 > - Once Node.js is ready, run `corepack enable`, then `pnpm install`, then `pnpm dev`.
 > - If `pnpm` is still not found after `corepack enable`, use `corepack pnpm install` and `corepack pnpm dev` instead.
 >
 > Tell me when http://localhost:8080 is ready, and explain any error in plain language.
 
 OpenCode will ask for permission before it runs commands. Click **Allow** (or **Allow always**) so it can continue.
+
+> **The first run takes a minute.** It downloads the project's dependencies, so expect a wall of scrolling text and a notice about a newer `pnpm` version. Ignore that notice — the project pins `pnpm@12.25.1` on purpose. You are done when the preview address appears.
 
 ### If OpenCode asks you to install Node.js yourself
 
@@ -135,7 +137,9 @@ OpenCode will ask for permission before it runs commands. Click **Allow** (or **
 3. Close and reopen **OpenCode** (and your terminal, if you are using the terminal version).
 4. Tell OpenCode: **“Node.js is installed — please continue.”**
 
-The project was tested on **Node 22.23.5** (see `.nvmrc`). The current LTS works too.
+The **LTS** build always has an even version number: 22, 24, 26 and so on. If the site offers you **23** or **25**, that is the short-lived “Current” build — take LTS instead.
+
+The project is pinned to **Node 22.23.5** (see `.nvmrc`), which is what Netlify uses. Any newer LTS works too.
 
 > **Do not install `pnpm` separately.** This project pins `pnpm@12.25.1`. `corepack enable` sets up exactly that version, so a different pnpm could fail.
 
@@ -328,7 +332,7 @@ The QR codes contain the domain from the settings. If you change the domain late
 | QR code or Save Contact link is missing | Ask OpenCode to run `pnpm generate` |
 | Changes do not appear | Ask OpenCode to run `pnpm dev` again, then refresh; if using Netlify, check the deploy finished |
 | The site will not build | Look for a missing comma, quote, or bracket in the JSON you edited |
-| `pnpm dev` will not start | Re-run the Step 3 prompt. If `node` or `pnpm` is still missing, install Node.js from [nodejs.org/en/download](https://nodejs.org/en/download) and reopen OpenCode |
+| `pnpm dev` will not start | Re-run the Step 3 prompt. If `node -v` shows an odd number (23, 25) or anything below 22, install the **LTS** build from [nodejs.org/en/download](https://nodejs.org/en/download) and reopen OpenCode |
 | `pnpm package` does not create a zip | Ask OpenCode to run `pnpm install` first. On Windows, PowerShell 5 or newer is required |
 | Buttons go to the wrong place | Check `url` in the `ctas` block in both language files |
 | Old links point to the previous domain | Update the domain placeholder, rebuild, and reprint affected QR codes |

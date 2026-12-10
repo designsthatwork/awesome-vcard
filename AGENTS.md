@@ -27,7 +27,7 @@ pnpm lint:eslint    # eslint --fix
 pnpm type-check     # vue-tsc --build
 ```
 
-- Node 22.23.5 (`.nvmrc`); Nuxt 4.7 requires Node `^22.22.3 || ^24.15.0 || >=26`. pnpm 12.25.1 is pinned and enforced by `.npmrc` and `package.json`. Use pnpm.
+- Node 22.23.5 (`.nvmrc`); Nuxt 4.7 requires Node `^22.22.3 || ^24.15.0 || >=26`. `engines.node` repeats that range and `.npmrc` sets `engine-strict=true`, so `pnpm install` rejects odd "Current" majors (23, 25) and anything older — that is how LTS-only is enforced. pnpm 12.25.1 is pinned and enforced by `.npmrc` and `package.json`. Use pnpm.
 - There is no test suite and no pre-commit hook. Verify with lint, type-check, and `pnpm generate`.
 - `pnpm build` is an SSR build; the site actually deploys as static via `pnpm generate`.
 - `pnpm dev` serves plain HTTP on `http://localhost:8080` (no local certificate needed).
@@ -57,7 +57,7 @@ pnpm type-check     # vue-tsc --build
 When the user asks for the first-run check (or has just finished setup), do a **quick** check — do not run a full build unless they ask:
 
 1. Read this file and follow it.
-2. Confirm the toolchain: `node -v` reports Node 22+ and `pnpm -v` (or `corepack pnpm -v`) reports 12.25.1.
+2. Confirm the toolchain. `node -v` must print `v` followed by an **even** major number of at least 22 (`v22.…`, `v24.…`, `v26.…`): even majors are the LTS line; odd ones (23, 25) are short-lived “Current” builds and should be replaced with the LTS installer from <https://nodejs.org/en/download>. Then confirm `pnpm -v` (or `corepack pnpm -v`) reports 12.25.1 — it is pinned by `packageManager`, so do not install a different version. A “newer pnpm available” notice is expected; ignore it.
 3. Confirm the preview responds at `http://localhost:8080`. If it is not running, start it with `pnpm dev` and wait until it is ready.
 4. Report the results in plain language. Explain any problem and its fix; do not refactor or add dependencies.
 
