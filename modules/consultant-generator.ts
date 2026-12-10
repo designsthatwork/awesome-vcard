@@ -1,7 +1,7 @@
 import { defineNuxtModule } from '@nuxt/kit'
 import type { Nuxt } from '@nuxt/schema'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { renderSVG } from 'uqr'
 import {
   CONSULTANT_LOCALES,
@@ -44,7 +44,7 @@ export default defineNuxtModule({
     nuxt.hook('build:before', async () => {
       await generateConsultantAssets(nuxt)
     })
-  },
+  }
 })
 
 async function generateConsultantAssets(nuxt: Nuxt) {
@@ -56,7 +56,11 @@ async function generateConsultantAssets(nuxt: Nuxt) {
   try {
     const consultants = await loadConsultants(rootDir)
 
-    await writeScanServiceWorkers(rootDir, publicDir)
+    // Service workers are intentionally not generated anymore (unstable caching removed).
+    // But a self-unregistering tombstone is written to public/sw-scan.js so browsers
+    // with a legacy installation replace it, clear its caches and release control.
+    const swTemplate = await readFile(resolve(rootDir, 'lib', 'sw-scan.js'), 'utf-8')
+    await writeFile(join(publicDir, 'sw-scan.js'), swTemplate, 'utf-8')
 
     const locales = await Promise.all(
       CONSULTANT_LOCALES.map(async (locale) => ({
@@ -102,62 +106,11 @@ async function generateConsultantAssets(nuxt: Nuxt) {
       'utf-8',
     )
 
-    console.log('✅ Consultant vCards, QR codes, webmanifests, service workers and scan manifest generated')
+    console.log('✅ Consultant vCards, QR codes, webmanifests and scan manifest generated')
   } catch (error) {
     console.error('❌ Error generating consultant assets:', error)
   }
 }
-
-/**
- * Writes one worker per locale to public/<prefix>consultant/sw.js. The script
- * location keeps the browser-enforced scope to that locale's consultant routes
- * (/consultant/ and /zh-sg/consultant/) instead of the whole origin. The cache
- * name is stamped per build so a deploy installs a new worker and deletes the
- * previous precache instead of serving HTML that references hashed bundles
- * which no longer exist.
- *
- * public/sw-scan.js is kept as a self-unregistering tombstone so browsers that
- * still have the old root-scoped worker installed replace it, clear its cache
- * and release control of the whole site on their next update check.
- */
-async function writeScanServiceWorkers(
-  rootDir: string,
-  publicDir: string,
-) {
-  const template = await readFile(resolve(rootDir, 'lib', 'sw-scan.js'), 'utf-8')
-  const version = `${Date.now().toString(36)}`
-
-  for (const locale of CONSULTANT_LOCALES) {
-    const source = template
-      .replaceAll('__CACHE_VERSION__', version)
-      .replaceAll('__LOCALE__', locale.assetSuffix)
-      .replaceAll('__LOCALE_PREFIX__', locale.prefix)
-      .replaceAll('__SCAN_PATH__', `^/${locale.prefix}consultant/[^/]+/scan/?$`)
-
-    const filePath = join(publicDir, locale.prefix, 'consultant', 'sw.js')
-    await mkdir(dirname(filePath), { recursive: true })
-    await writeFile(filePath, source, 'utf-8')
-  }
-
-  await writeFile(join(publicDir, 'sw-scan.js'), RETIRED_SERVICE_WORKER, 'utf-8')
-}
-
-const RETIRED_SERVICE_WORKER = `// Retired root-scoped worker from earlier releases. It unregisters itself and
-// removes the old scan caches as soon as a browser picks up this update.
-self.addEventListener('install', () => self.skipWaiting());
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(
-      keys
-        .filter((key) => key.startsWith('scan-'))
-        .map((key) => caches.delete(key)),
-    );
-    await self.registration.unregister();
-  })());
-});
-`
 
 async function writeVCard(
   publicDir: string,
@@ -184,7 +137,7 @@ function createVCard(info: ConsultantInfo, brand: string) {
     `TEL;TYPE=CELL:${info.prefix}${info.mobile}`,
     `EMAIL:${info.email.replace("{'@'}", '@')}`,
     `URL:${info.vcardUrl}`,
-    `ADR;TYPE=WORK;CHARSET=UTF-8:;;${info.locality};;;${info.country}`,
+    `ADR;TYPE=WORK;CHARSET=UTF-8;:::${info.locality};;;${info.country}`,
     'END:VCARD',
   ].join('\n')
 }

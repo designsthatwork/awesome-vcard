@@ -407,8 +407,6 @@ public/vcf/
 public/images/qr/
 public/consultants.json
 public/manifest-scan-*.webmanifest
-public/consultant/sw.js
-public/zh-sg/consultant/sw.js
 public/sw-scan.js
 ```
 

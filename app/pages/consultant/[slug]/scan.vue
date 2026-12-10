@@ -122,42 +122,6 @@ useSeoMeta({
 // Add to Home Screen support (this page only)
 const manifestHref = computed(() => `/manifest-scan-${slug.value}-${assetSuffix.value}.webmanifest`)
 
-// One worker per locale, hosted inside its scope directory so the browser
-// limits control to /consultant/ or /zh-sg/consultant/ instead of the whole
-// origin. No explicit `scope` is needed: the default is the script's directory.
-const swPath = computed(() => (assetSuffix.value === 'zh'
-  ? '/zh-sg/consultant/sw.js'
-  : '/consultant/sw.js'))
-
-const swScope = computed(() => (assetSuffix.value === 'zh'
-  ? '/zh-sg/consultant/'
-  : '/consultant/'))
-
-// Register the scan-page service worker — required for PWA installability.
-// Also removes the legacy root-scoped /sw-scan.js registration if present.
-onMounted(async () => {
-  if (!('serviceWorker' in navigator)) return
-
-  try {
-    const registrations = await navigator.serviceWorker.getRegistrations()
-    await Promise.all(
-      registrations
-        .filter((registration) => {
-          const script = registration.active?.scriptURL
-            || registration.waiting?.scriptURL
-            || registration.installing?.scriptURL
-            || ''
-          return new URL(script, location.origin).pathname === '/sw-scan.js'
-        })
-        .map((registration) => registration.unregister()),
-    )
-
-    await navigator.serviceWorker.register(swPath.value, { scope: swScope.value })
-  } catch {
-    // Registration is best-effort; the page still works without offline support.
-  }
-})
-
 // Add schema to head with unique key to avoid conflicts
 useHead(() => ({
   meta: [

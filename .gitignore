@@ -38,13 +38,12 @@ lerna-debug.log*
 # IDE - VSCode
 .vercel
 
-# Generated vCards, QR codes, webmanifests, scan-page manifest and service workers
+# Generated vCards, QR codes, webmanifests, scan-page manifest and service worker tombstone
 public/vcf/
 public/images/qr/
 public/consultants.json
 public/manifest-scan-*.webmanifest
 public/sw-scan.js
-public/**/consultant/sw.js
 
 # Generated Google Fonts
 assets/fonts/

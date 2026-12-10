@@ -80,9 +80,9 @@ Then generate the **next prompt**:
 - `public/vcf/<slug>-<en|zh>.vcf` (vCard 3.0)
 - `public/images/qr/<slug>-<en|zh>.svg` (QR to the localized page with `utm_source=qrcode`)
 - `public/manifest-scan-<slug>-<en|zh>.webmanifest`
-- `public/consultants.json` (scan-page manifest) and `public/consultant/sw.js` + `public/zh-sg/consultant/sw.js`
+- `public/consultants.json` (scan-page manifest)
 
-It also writes `public/sw-scan.js` (a self-unregistering tombstone). All are gitignored and overwritten on every build. Run `pnpm generate` after data changes.
+It also writes `public/sw-scan.js` (a self-unregistering tombstone for legacy installs). All are gitignored and overwritten on every build. Run `pnpm generate` after data changes.
 
 ## Routing and i18n
 
@@ -96,6 +96,6 @@ It also writes `public/sw-scan.js` (a self-unregistering tombstone). All are git
 
 - Tailwind v4 is configured in `app/assets/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`. Custom utilities go in `@layer utilities` in that file.
 - Use `NuxtImg` with explicit `sizes`, `width`, `height`, and `format="webp"`.
-- Scan pages are `noindex, nofollow`, excluded from the sitemap, and are the only PWA. Service workers are scoped per locale (`/consultant/` and `/zh-sg/consultant/`); don't broaden their fetch handlers without understanding the caching implications.
+- Scan pages are `noindex, nofollow`, excluded from the sitemap, and are the only PWA. There is no service worker on the scan pages anymore (removed for stability); the manifests remain so “Add to Home Screen” still creates an app-like standalone window without offline caching.
 - SEO uses `@nuxtjs/seo` plus page-level `useSeoMeta` and JSON-LD. Scan pages keep the vCard URL as canonical.
 - Tests and Pinia are intentionally absent; don't introduce them.
