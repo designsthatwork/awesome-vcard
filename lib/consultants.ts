@@ -9,9 +9,7 @@ import { LOCALE_ASSET_SUFFIXES, resolveCommonSettings, type ConsultantCommon } f
  * the translated copy, so there is no separate content source.
  */
 export interface ConsultantSettings {
-  /** Used for the legacy `/` and `/scan` redirects. Only one should be true. */
-  default?: boolean
-  /** Ordering hint for a future consultant directory. */
+  /** Ordering hint for the consultant directory. */
   order?: number
   /** Profile photo, relative to /public. */
   photo: string
@@ -114,36 +112,12 @@ export const CONSULTANT_LOCALES: ConsultantLocale[] = [
   },
 ]
 
-export const DEFAULT_CONSULTANT_SLUG = 'ayden-lim'
-
 function readMessages(rootDir: string, file: string): I18nMessages | undefined {
   try {
     return JSON.parse(readFileSync(resolve(rootDir, 'i18n', file), 'utf-8')) as I18nMessages
   } catch {
     return undefined
   }
-}
-
-/**
- * Synchronous variant used by nuxt.config.ts for the legacy redirect rules.
- * Reads the i18n JSON files directly. Falls back to DEFAULT_CONSULTANT_SLUG.
- */
-export function getDefaultConsultantSlug(rootDir: string): string {
-  const locales = CONSULTANT_LOCALES.map((locale) => readMessages(rootDir, locale.file))
-    .filter((messages): messages is I18nMessages => Boolean(messages))
-
-  for (const messages of locales) {
-    for (const [slug, consultant] of Object.entries(messages.consultants ?? {})) {
-      if (consultant.default === true) return slug
-    }
-  }
-
-  for (const messages of locales) {
-    if (messages.consultants?.[DEFAULT_CONSULTANT_SLUG]) return DEFAULT_CONSULTANT_SLUG
-  }
-
-  const first = locales.find((messages) => Object.keys(messages.consultants ?? {}).length > 0)
-  return Object.keys(first?.consultants ?? {})[0] ?? DEFAULT_CONSULTANT_SLUG
 }
 
 /**
@@ -175,7 +149,6 @@ export async function loadConsultants(rootDir: string): Promise<ConsultantConten
       if (bySlug.has(slug)) continue
       bySlug.set(slug, {
         slug,
-        default: entry.default,
         order: entry.order,
         photo: entry.photo,
         background: entry.background,

@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import { getCommonSettingsSync, getDefaultConsultantSlug } from "./lib/consultants";
+import { getCommonSettingsSync } from "./lib/consultants";
 import { SITE_URL } from "./lib/site-url";
 
 const rawBaseUrl = process.env.BASE_URL;
@@ -7,14 +7,7 @@ const appBaseUrl = rawBaseUrl && /^https?:\/\//i.test(rawBaseUrl)
   ? '/'
   : rawBaseUrl;
 
-// The consultant that owns the legacy `/` and `/scan` URLs. Change the
-// `default: true` entry in the i18n JSON files to move them.
-const defaultConsultantSlug = getDefaultConsultantSlug(process.cwd());
 const commonSettings = getCommonSettingsSync(process.cwd());
-const defaultConsultantBase = `/consultant/${defaultConsultantSlug}/`;
-const defaultScanBase = `${defaultConsultantBase}scan/`;
-const defaultConsultantBaseZh = `/zh-sg/consultant/${defaultConsultantSlug}/`;
-const defaultScanBaseZh = `${defaultConsultantBaseZh}scan/`;
 
 export default defineNuxtConfig({
   site: {
@@ -182,18 +175,15 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-12-05',
 
   // The consultant directory lives at the site root (`/` and `/zh-sg/`). The
-  // old `/consultant/` directory URLs redirect there. Legacy `/scan` URLs
-  // redirect to the default consultant's scan page. The matching Netlify 301s
-  // in netlify.toml make sure the redirects are real HTTP redirects.
+  // old `/consultant/` directory URLs redirect there. There is no "default
+  // consultant" anymore, so the legacy `/scan` URLs are not redirected and
+  // simply 404. The matching Netlify 301s in netlify.toml make sure the
+  // directory redirects are real HTTP redirects.
   routeRules: {
     '/consultant': { redirect: { to: '/', statusCode: 301 } },
     '/consultant/': { redirect: { to: '/', statusCode: 301 } },
     '/zh-sg/consultant': { redirect: { to: '/zh-sg/', statusCode: 301 } },
     '/zh-sg/consultant/': { redirect: { to: '/zh-sg/', statusCode: 301 } },
-    '/scan': { redirect: { to: `${defaultScanBase}`, statusCode: 301 } },
-    '/scan/': { redirect: { to: `${defaultScanBase}`, statusCode: 301 } },
-    '/zh-sg/scan': { redirect: { to: `${defaultScanBaseZh}`, statusCode: 301 } },
-    '/zh-sg/scan/': { redirect: { to: `${defaultScanBaseZh}`, statusCode: 301 } },
     '/consultant/**': { prerender: true },
   },
 

@@ -8,7 +8,7 @@ This is a **fork of a personal project prepared for non-developers**. Assume the
 
 - Nuxt 4 (Vue 3 + TypeScript + Tailwind v4) static bilingual vCard microsite. Brand and domain are placeholders (`Our Business`, `yourdomainname.com`); the project deploys to Netlify at `https://vcard.yourdomainname.com/`.
 - Per locale: `/` directory, `/consultant/<slug>/` vCard, `/consultant/<slug>/scan/` QR + installable PWA page. Chinese is prefixed with `/zh-sg/`.
-- Legacy `/scan` URLs 301-redirect to the scan page of the consultant marked `default: true`. The old `/consultant/` directory URLs 301-redirect to `/`.
+- The old `/consultant/` directory URLs 301-redirect to `/`. The pre-multi-consultant `/scan` URLs are gone (no redirect, they 404).
 
 ## Source of truth
 
@@ -44,12 +44,12 @@ pnpm type-check     # vue-tsc --build
 
 ## Editing content (the usual task)
 
-- Every consultant is a `consultants.<slug>` block in **both** locale files. Structural fields (`default`, `order`, `photo`, `background`, `scanBackground`) must be identical across locales; translate only the copy.
+- Every consultant is a `consultants.<slug>` block in **both** locale files. Structural fields (`order`, `photo`, `background`, `scanBackground`) must be identical across locales; translate only the copy.
 - The `common` block is duplicated per locale too; keep language-neutral values (`colors`, `backgrounds`, `pwa`, URLs) identical.
 - Preserve vue-i18n escaping: write `@` as `{'@'}` and `|` as `{'|'}` inside JSON strings (emails, page titles). The vCard generator strips `{'@'}` from emails.
 - CTAs are data-driven under `ctas`: `id`, `title`, `url`, `target`, `ariaLabel`, optional `icon`, optional `download`. `icon` may be inline SVG (starts with `<`), an image path/URL, or empty for a text-only button. The save-contact CTA omits `url`; the page derives it at runtime from the slug and locale as `/vcf/<slug>-<en|zh>.vcf`.
 - Adding a consultant: copy a block in both JSON files, set `order`, put images under `public/images/` (paths are relative to `/public`), then run `pnpm generate`. No page or route files are needed.
-- To move the legacy `/scan` URLs, set `default: true` on exactly one consultant **and** update the static 301 targets in `netlify.toml`. Nuxt `routeRules` follow the flag; the Netlify redirects are hard-coded.
+- There is no "default consultant" setting. The site root is the directory, and the pre-multi-consultant `/scan` URLs are intentionally not redirected (they 404).
 - Per-consultant `background` / `scanBackground` override `common.backgrounds`; an empty string inherits the common value.
 
 ## First-run check and next prompt
@@ -65,7 +65,7 @@ Then generate the **next prompt**:
 
 - Produce one copyable prompt in plain language, with no code jargon.
 - The prompt must first ask whether the user wants to **add a new consultant** or **replace the three demo consultants** (Ayden Lim, Betty Chew, Pheobe Kuan).
-- It must collect the **English (en-SG)** details: full name, job title, country code + phone number, email, WhatsApp number, website URL, photo filename, display order, and whether this person should be the default (`"default": true`).
+- It must collect the **English (en-SG)** details: full name, job title, country code + phone number, email, WhatsApp number, website URL, photo filename, and display order.
 - It must also collect the **Chinese (zh-SG)** details: the Chinese display name (for example `English Name 中文名`), the Chinese locality if it differs, and whether the user will supply the Chinese title/summary or wants OpenCode to translate it.
 - It must remind the user to put the photo in `public/images/` before running `pnpm generate`.
 - It must say the profile will be added to both `i18n/en-SG.json` and `i18n/zh-SG.json`, with structural fields kept identical and only the wording translated or localized.
@@ -81,13 +81,13 @@ Then generate the **next prompt**:
 - `public/manifest-scan-<slug>-<en|zh>.webmanifest`
 - `public/consultants.json` (scan-page manifest) and `public/consultant/sw.js` + `public/zh-sg/consultant/sw.js`
 
-It also writes `public/sw-scan.js` (a self-unregistering tombstone) and legacy `contact-*.vcf` / `qr-*.svg` aliases for the default consultant. All are gitignored and overwritten on every build. Run `pnpm generate` after data changes.
+It also writes `public/sw-scan.js` (a self-unregistering tombstone). All are gitignored and overwritten on every build. Run `pnpm generate` after data changes.
 
 ## Routing and i18n
 
 - `prefix_except_default`: English has no prefix; Chinese is `/zh-sg/...`. Locale codes are `en-sg` / `zh-sg`, ISO `en-SG` / `zh-SG`.
 - `trailingSlash: true` is enforced. Keep trailing slashes when building or comparing URLs (see `withTrailingSlash` in `LanguageSwitcher.vue`).
-- Legacy redirects exist three times: dynamic `routeRules` in `nuxt.config.ts`, static 301s in `netlify.toml`, and Apache rules in `public/.htaccess`. Change all three when the default consultant or the directory URL changes (the directory is `/` and `/zh-sg/`; `/consultant/` redirects there).
+- Legacy redirects exist three times: dynamic `routeRules` in `nuxt.config.ts`, static 301s in `netlify.toml`, and Apache rules in `public/.htaccess`. Change all three when the directory URL changes (the directory is `/` and `/zh-sg/`; `/consultant/` redirects there).
 - Absolute URLs use `process.dev ? 'http://localhost:8080/' : siteConfig.url`; follow that pattern.
 - `nitro.prerender.ignore` drops phantom `/zh-sg/zh-sg*` routes created by i18n; don't remove it.
 

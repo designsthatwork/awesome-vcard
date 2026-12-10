@@ -73,7 +73,6 @@
     },
     "consultants": {
         "ayden-lim": {
-            "default": true,
             "order": 1,
             "photo": "/images/ayden-lim-corporate-shot.png",
             "background": "/images/bg-image-25.jpeg",

@@ -33,7 +33,6 @@ export function useConsultant() {
     const settings = entry.value!
     return {
       slug: slug.value,
-      default: settings.default,
       order: settings.order,
       photo: rt(settings.photo),
       background: rt(settings.background),

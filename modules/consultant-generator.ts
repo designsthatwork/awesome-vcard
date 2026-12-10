@@ -5,7 +5,6 @@ import { dirname, join, resolve } from 'node:path'
 import { renderSVG } from 'uqr'
 import {
   CONSULTANT_LOCALES,
-  DEFAULT_CONSULTANT_SLUG,
   consultantDirectoryPath,
   consultantPath,
   loadConsultants,
@@ -56,15 +55,8 @@ async function generateConsultantAssets(nuxt: Nuxt) {
 
   try {
     const consultants = await loadConsultants(rootDir)
-    const defaultConsultant = consultants.find((consultant) => consultant.default)
-      ?? consultants.find((consultant) => consultant.slug === DEFAULT_CONSULTANT_SLUG)
-      ?? consultants[0]
 
-    await writeScanServiceWorkers(
-      rootDir,
-      publicDir,
-      defaultConsultant?.slug ?? DEFAULT_CONSULTANT_SLUG,
-    )
+    await writeScanServiceWorkers(rootDir, publicDir)
 
     const locales = await Promise.all(
       CONSULTANT_LOCALES.map(async (locale) => ({
@@ -104,13 +96,9 @@ async function generateConsultantAssets(nuxt: Nuxt) {
       }
     }
 
-    const defaultScanPage = defaultConsultant
-      ? consultantPath(defaultConsultant.slug, CONSULTANT_LOCALES[0]!, 'scan/')
-      : '/scan/'
-
     await writeFile(
       join(publicDir, 'consultants.json'),
-      `${JSON.stringify({ defaultScanPage, pages: scanPages }, null, 4)}\n`,
+      `${JSON.stringify({ pages: scanPages }, null, 4)}\n`,
       'utf-8',
     )
 
@@ -118,10 +106,6 @@ async function generateConsultantAssets(nuxt: Nuxt) {
   } catch (error) {
     console.error('❌ Error generating consultant assets:', error)
   }
-}
-
-function isDefaultConsultant(consultant: ConsultantContent) {
-  return consultant.default === true || consultant.slug === DEFAULT_CONSULTANT_SLUG
 }
 
 /**
@@ -139,7 +123,6 @@ function isDefaultConsultant(consultant: ConsultantContent) {
 async function writeScanServiceWorkers(
   rootDir: string,
   publicDir: string,
-  defaultConsultantSlug: string,
 ) {
   const template = await readFile(resolve(rootDir, 'lib', 'sw-scan.js'), 'utf-8')
   const version = `${Date.now().toString(36)}`
@@ -150,10 +133,6 @@ async function writeScanServiceWorkers(
       .replaceAll('__LOCALE__', locale.assetSuffix)
       .replaceAll('__LOCALE_PREFIX__', locale.prefix)
       .replaceAll('__SCAN_PATH__', `^/${locale.prefix}consultant/[^/]+/scan/?$`)
-      .replaceAll(
-        '__DEFAULT_SCAN_PAGE__',
-        consultantPath(defaultConsultantSlug, locale, 'scan/'),
-      )
 
     const filePath = join(publicDir, locale.prefix, 'consultant', 'sw.js')
     await mkdir(dirname(filePath), { recursive: true })
@@ -192,11 +171,6 @@ async function writeVCard(
 
   const content = createVCard(info, brand)
   await writeFile(join(vcfDir, `${consultant.slug}-${locale.assetSuffix}.vcf`), content, 'utf-8')
-
-  // Keep the pre-multi-consultant URLs working for previously shared links.
-  if (isDefaultConsultant(consultant)) {
-    await writeFile(join(vcfDir, `contact-${locale.assetSuffix}.vcf`), content, 'utf-8')
-  }
 }
 
 function createVCard(info: ConsultantInfo, brand: string) {
@@ -231,10 +205,6 @@ async function writeQrCode(
 
   const svg = renderSVG(url.toString(), { ecc: 'H', border: 1, blackColor: primaryColor })
   await writeFile(join(qrDir, `${consultant.slug}-${locale.assetSuffix}.svg`), svg, 'utf-8')
-
-  if (isDefaultConsultant(consultant)) {
-    await writeFile(join(qrDir, `qr-${locale.assetSuffix}.svg`), svg, 'utf-8')
-  }
 }
 
 async function writeManifest(

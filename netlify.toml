@@ -5,12 +5,12 @@
 [build.environment]
     NODE_VERSION = "22.23.5"
 
-# Legacy routes: real 301s so existing printed QR codes and bookmarks keep
-# working. `force = true` is required because the prerenderer also writes
-# redirect HTML for these paths.
+# Legacy routes: real 301s so existing bookmarks keep working. `force = true` is
+# required because the prerenderer also writes redirect HTML for these paths.
 #
 # The consultant directory now lives at the site root (`/`, `/zh-sg/`); the old
-# `/consultant/` directory URLs redirect there.
+# `/consultant/` directory URLs redirect there. The pre-multi-consultant `/scan`
+# URLs are intentionally not redirected: there is no default consultant.
 [[redirects]]
     from = "/consultant"
     to = "/"
@@ -32,30 +32,6 @@
 [[redirects]]
     from = "/zh-sg/consultant/"
     to = "/zh-sg/"
-    status = 301
-    force = true
-
-[[redirects]]
-    from = "/scan"
-    to = "/consultant/ayden-lim/scan/"
-    status = 301
-    force = true
-
-[[redirects]]
-    from = "/scan/"
-    to = "/consultant/ayden-lim/scan/"
-    status = 301
-    force = true
-
-[[redirects]]
-    from = "/zh-sg/scan"
-    to = "/zh-sg/consultant/ayden-lim/scan/"
-    status = 301
-    force = true
-
-[[redirects]]
-    from = "/zh-sg/scan/"
-    to = "/zh-sg/consultant/ayden-lim/scan/"
     status = 301
     force = true
 

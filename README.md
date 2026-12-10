@@ -313,7 +313,6 @@ If you bought `yourdomainname.com`, add it in Netlify under **Site settings → 
 - Replace `yourdomainname.com` with your real domain in `lib/site-url.ts` (the one place that controls the site URL).
 - Replace the logo and background images.
 - Update every consultant's phone, email, and links in both languages.
-- Set exactly one `"default": true`.
 - Ask OpenCode to run `pnpm generate` and check for errors.
 - Open a few contact cards and QR pages in the preview.
 
