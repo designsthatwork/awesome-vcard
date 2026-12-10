@@ -13,7 +13,7 @@ This is a **fork of a personal project prepared for non-developers**. Assume the
 ## Source of truth
 
 - **All content and site settings live in `i18n/en-SG.json` and `i18n/zh-SG.json`.** There is no CMS or database.
-- `README.md` is the plain-language guide for non-developers; this file is the technical source of truth if they disagree.
+- `README.md` is the plain-language guide for non-developers; this file is the technical source of truth if they disagree. The README documents **OpenCode Desktop only** — do not add terminal-app installation steps. The desktop app's built-in terminal already covers running commands by hand.
 
 ## Commands
 
@@ -54,12 +54,13 @@ pnpm type-check     # vue-tsc --build
 
 ## First-run check and next prompt
 
-When the user asks for the first-run check (or has just finished setup), do a **quick** check — do not run a full build unless they ask:
+The README presents this as **Step 2 — First run check**, immediately after OpenCode Desktop is installed and the project is opened. When the user asks for the first-run check (or has just finished setup), do a **quick** check — do not run a full build unless they ask:
 
 1. Read this file and follow it.
-2. Confirm the toolchain. `node -v` must print `v` followed by an **even** major number of at least 22 (`v22.…`, `v24.…`, `v26.…`): even majors are the LTS line; odd ones (23, 25) are short-lived “Current” builds and should be replaced with the LTS installer from <https://nodejs.org/en/download>. Then confirm `pnpm -v` (or `corepack pnpm -v`) reports 12.25.1 — it is pinned by `packageManager`, so do not install a different version. A “newer pnpm available” notice is expected; ignore it.
-3. Confirm the preview responds at `http://localhost:8080` (if `pnpm dev` printed a different port, such as 8081, use that). If it is not running, start it with `pnpm dev` and wait until it is ready.
-4. Report the results in plain language, saying clearly that the preview is local to this computer only, is not a public website, and how to stop it. Explain any problem and its fix; do not refactor or add dependencies.
+2. Confirm the toolchain. `node -v` must print `v` followed by an **even** major number of at least 22 (`v22.…`, `v24.…`, `v26.…`): even majors are the LTS line; odd ones (23, 25) are short-lived “Current” builds. **If Node is missing or does not qualify, do not install it yourself and do not use a package manager or version manager.** Walk the user through the official LTS installer for their OS at <https://nodejs.org/en/download> — Windows: **Windows Installer (.msi)**, keep “Add to PATH”, or **ARM64** on ARM PCs; macOS: **macOS Installer (.pkg)**. Ask them to run it, close and reopen OpenCode, and tell you when it is done. Then re-check `node -v`.
+3. Once Node is ready, confirm `pnpm -v` (or `corepack pnpm -v`) reports 12.25.1 — it is pinned by `packageManager`, so do not install a different version. A “newer pnpm available” notice is expected; ignore it.
+4. Confirm the preview responds at `http://localhost:8080` (if `pnpm dev` printed a different port, such as 8081, use that). If it is not running, start it with `pnpm dev` and wait until it is ready. The first run downloads dependencies and prints a lot of scrolling output; that is expected.
+5. Report the results in plain language, saying clearly that the preview is local to this computer only, is not a public website, and how to stop it. Explain any problem and its fix; do not refactor or add dependencies.
 
 Then generate the **next prompt**:
 
