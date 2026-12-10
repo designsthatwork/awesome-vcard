@@ -17,8 +17,8 @@ The site is static, which means it is fast, inexpensive to host, and safe: there
 You need:
 
 1. A computer (Windows or macOS) with internet access.
-2. **OpenCode** — a free, open-source AI coding agent. It can read your project, make edits, and run commands for you. There is a desktop app and a terminal version.
-3. **Node.js 22.23.5** (free).
+2. **OpenCode** — a free, open-source AI coding agent. It can read your project, make edits, and run commands for you.
+3. **Node.js** — the setup step below checks for it and helps you install it if it is missing.
 
 You do **not** need to know how to code. OpenCode can make the edits for you.
 
@@ -67,45 +67,13 @@ OpenCode is the AI assistant you will use for every step below. The **desktop ap
 You can also install the command-line version:
 
 - **macOS:** open Terminal and run `curl -fsSL https://opencode.ai/v2/install | bash` (or `brew install anomalyco/tap/opencode-v2`).
-- **Windows:** after Step 2 installs Node.js, open PowerShell and run `npm install -g @opencode/cli`.
+- **Windows:** the npm installer needs Node.js. Install Node.js from [nodejs.org/en/download](https://nodejs.org/en/download) first, then open PowerShell and run `npm install -g @opencode/cli`.
 
 Then start it from inside your project folder with `opencode`.
 
 ---
 
-## Step 2 — Install Node.js
-
-Node.js runs the website on your computer.
-
-1. Open [nodejs.org/en/download](https://nodejs.org/en/download) in your browser.
-2. The page shows a big download button for your computer, plus a **LTS** tab. Choose **LTS** (the stable long-term version) and download the installer for your system:
-   - **Windows:** the **Windows Installer (.msi)** for 64-bit. If your PC is ARM-based (newer Surface, Snapdragon laptops), pick **ARM64** instead.
-   - **macOS:** the **macOS Installer (.pkg)**. It works on both Intel and Apple Silicon Macs.
-3. Run the downloaded file.
-   - **Windows:** click **Next** through the screens and keep **“Add to PATH”** ticked.
-   - **macOS:** click **Continue** and accept the defaults.
-4. Close and reopen your terminal (and OpenCode Desktop, if it is open) when it finishes.
-
-This project was tested on **Node 22.23.5** (see `.nvmrc`). The current LTS on that page is newer and works fine. Avoid anything older than 22.22.3.
-
-### Check it worked
-
-Open a terminal:
-
-- **Windows:** open **Windows Terminal** or **PowerShell** from the Start menu.
-- **macOS:** open **Terminal** from Applications → Utilities (or search with Spotlight).
-
-Type this and press **Enter**:
-
-```bash
-node -v
-```
-
-You should see a version number starting with `v22` or higher, for example `v24.23.0`. If you see “command not found”, close the terminal, open it again, and try once more.
-
----
-
-## Step 3 — Open the project
+## Step 2 — Open the project
 
 ### With the desktop app
 
@@ -132,15 +100,36 @@ You should see a version number starting with `v22` or higher, for example `v24.
 
 ---
 
-## Step 4 — Let OpenCode set it up (easiest way)
+## Step 3 — Set it up with one prompt
 
 In the OpenCode chat box, paste this message and press **Enter**:
 
-> Install the project dependencies and start the preview server. Run `pnpm install`, then `pnpm dev`. If `pnpm` is missing, run `corepack enable` first. Open http://localhost:8080 when it is ready.
+> Check whether Node.js 22 or newer is installed (`node -v`).
+>
+> - If Node.js is missing or too old, stop and tell me exactly what to download and install for my operating system, then wait for me to confirm.
+> - Once Node.js is ready, run `corepack enable`, then `pnpm install`, then `pnpm dev`.
+> - If `pnpm` is still not found after `corepack enable`, use `corepack pnpm install` and `corepack pnpm dev` instead.
+>
+> Tell me when http://localhost:8080 is ready, and explain any error in plain language.
 
 OpenCode will ask for permission before it runs commands. Click **Allow** (or **Allow always**) so it can continue.
 
-Wait until it says the server is ready, then open your browser at:
+### If OpenCode asks you to install Node.js yourself
+
+1. Open [nodejs.org/en/download](https://nodejs.org/en/download) and download the **LTS** installer for your computer:
+   - **Windows:** the **Windows Installer (.msi)**. Keep **“Add to PATH”** ticked during setup. If your PC is ARM-based (newer Surface or Snapdragon), choose **ARM64**.
+   - **macOS:** the **macOS Installer (.pkg)**. It works on both Intel and Apple Silicon Macs.
+2. Run the installer and accept the defaults.
+3. Close and reopen **OpenCode** (and your terminal, if you are using the terminal version).
+4. Tell OpenCode: **“Node.js is installed — please continue.”**
+
+The project was tested on **Node 22.23.5** (see `.nvmrc`). The current LTS works too.
+
+> **Do not install `pnpm` separately.** This project pins `pnpm@12.25.1`. `corepack enable` sets up exactly that version, so a different pnpm could fail.
+
+### When the server is ready
+
+Open your browser at:
 
 ```
 http://localhost:8080
@@ -150,9 +139,21 @@ http://localhost:8080
 
 To stop the preview, click **Stop** in OpenCode, or click inside the built-in terminal and press `Ctrl + C`.
 
+When you come back later, open the project and ask OpenCode: **“Run `pnpm dev` and tell me when the preview is ready.”**
+
+### First run check
+
+Once the preview loads, ask OpenCode to sanity-check the setup:
+
+> Run the first-run check described in AGENTS.md. Keep it quick — confirm Node.js and pnpm are available and the preview at http://localhost:8080 loads. Report the results in plain language, then give me the next prompt to add my first consultant profile.
+
+This reads `AGENTS.md`, verifies the essentials, and hands you a ready-to-paste prompt that asks whether you want to **add a new consultant** or **replace the three demo consultants**, then collects both the English and Chinese details.
+
 ---
 
-## Step 5 — Make it yours (with OpenCode)
+## Step 4 — Make it yours (with OpenCode)
+
+> **Tip:** if you ran the first-run check, OpenCode has already given you a ready-to-paste prompt for adding your first consultant. Send it with your details.
 
 Open the file `i18n/en-SG.json` in OpenCode's editor (or just ask OpenCode to make the change). Then ask in the chat, for example:
 
@@ -201,9 +202,9 @@ Only the translated wording should differ between them. **Do not edit page or de
 
 ---
 
-## Step 6 — Publish to the web
+## Step 5 — Publish to the web
 
-Pick one of these three paths:
+Pick one of these three paths.
 
 ### Path A — cPanel File Manager (shared hosting)
 
@@ -299,7 +300,7 @@ If you bought `yourdomainname.com`, add it in Netlify under **Site settings → 
 - Replace the logo and background images.
 - Update every consultant's phone, email, and links in both languages.
 - Set exactly one `"default": true`.
-- Run `pnpm generate` and check for errors.
+- Ask OpenCode to run `pnpm generate` and check for errors.
 - Open a few contact cards and QR pages in the preview.
 
 The QR codes contain the domain from the settings. If you change the domain later, rebuild and reprint affected QR codes.
@@ -311,13 +312,13 @@ The QR codes contain the domain from the settings. If you change the domain late
 | Problem | What to do |
 |---|---|
 | A person's page shows “not found” | Check their block exists in **both** language files and the slug matches the URL |
-| QR code or Save Contact link is missing | Run `pnpm generate` |
-| Changes do not appear | Rebuild and refresh; if using Netlify, check the deploy finished |
+| QR code or Save Contact link is missing | Ask OpenCode to run `pnpm generate` |
+| Changes do not appear | Ask OpenCode to run `pnpm dev` again, then refresh; if using Netlify, check the deploy finished |
 | The site will not build | Look for a missing comma, quote, or bracket in the JSON you edited |
-| `pnpm dev` will not start | Run `pnpm install` first. If `node` or `pnpm` is not found, redo Step 2 |
-| `pnpm package` does not create a zip | Run `pnpm install` first. On Windows, PowerShell 5 or newer is required |
+| `pnpm dev` will not start | Re-run the Step 3 prompt. If `node` or `pnpm` is still missing, install Node.js from [nodejs.org/en/download](https://nodejs.org/en/download) and reopen OpenCode |
+| `pnpm package` does not create a zip | Ask OpenCode to run `pnpm install` first. On Windows, PowerShell 5 or newer is required |
 | Buttons go to the wrong place | Check `url` in the `ctas` block in both language files |
-| Old links point to the previous domain | Update the domain placeholders, rebuild, and reprint affected QR codes |
+| Old links point to the previous domain | Update the domain placeholder, rebuild, and reprint affected QR codes |
 
 **Do not edit generated files.** These are recreated on every build:
 

@@ -50,6 +50,26 @@ pnpm type-check     # vue-tsc --build
 - To move the legacy URLs, set `default: true` on exactly one consultant **and** update the static 301 targets in `netlify.toml`. Nuxt `routeRules` follow the flag; the Netlify redirects are hard-coded.
 - Per-consultant `background` / `scanBackground` override `common.backgrounds`; an empty string inherits the common value.
 
+## First-run check and next prompt
+
+When the user asks for the first-run check (or has just finished setup), do a **quick** check — do not run a full build unless they ask:
+
+1. Read this file and follow it.
+2. Confirm the toolchain: `node -v` reports Node 22+ and `pnpm -v` (or `corepack pnpm -v`) reports 12.25.1.
+3. Confirm the preview responds at `http://localhost:8080`. If it is not running, start it with `pnpm dev` and wait until it is ready.
+4. Report the results in plain language. Explain any problem and its fix; do not refactor or add dependencies.
+
+Then generate the **next prompt**:
+
+- Produce one copyable prompt in plain language, with no code jargon.
+- The prompt must first ask whether the user wants to **add a new consultant** or **replace the three demo consultants** (Ayden Lim, Betty Chew, Pheobe Kuan).
+- It must collect the **English (en-SG)** details: full name, job title, country code + phone number, email, WhatsApp number, website URL, photo filename, display order, and whether this person should be the default (`"default": true`).
+- It must also collect the **Chinese (zh-SG)** details: the Chinese display name (for example `English Name 中文名`), the Chinese locality if it differs, and whether the user will supply the Chinese title/summary or wants OpenCode to translate it.
+- It must remind the user to put the photo in `public/images/` before running `pnpm generate`.
+- It must say the profile will be added to both `i18n/en-SG.json` and `i18n/zh-SG.json`, with structural fields kept identical and only the wording translated or localized.
+- Preserve vue-i18n escaping: write `@` as `{'@'}` and `|` as `{'|'}` inside text.
+- Do not create or modify any consultant until the user replies with the details.
+
 ## Generated assets — never hand-edit
 
 `modules/consultant-generator.ts` runs on `build:before` and writes, per consultant and locale:
